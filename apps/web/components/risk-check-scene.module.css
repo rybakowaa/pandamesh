@@ -1,0 +1,85 @@
+.scene:global(.risk-check-stage) { padding: 24px 24px 20px; }
+.scene :global(.risk-finalists) { gap: 10px; }
+.scene :global(.risk-finalist) {
+  min-height: 82px;
+  grid-template-columns: 44px minmax(0,1fr);
+  gap: 4px 8px;
+  padding: 11px 10px;
+  border-color: #e1e8e4;
+  border-radius: 12px;
+  background: #f8faf9;
+  box-shadow: none;
+  transform: none;
+}
+.scene :global(.risk-finalist) > span { width: 28px; height: 28px; grid-row: 1; border-radius: 8px; color: #526a61; background: #e5ede8; font-family: inherit; font-size: 9px; }
+.scene :global(.risk-finalist) strong { color: #19231e; font-size: 11px; font-weight: 600; line-height: 1.3; white-space: normal; }
+.scene :global(.risk-finalist) small { margin-top: 4px; font-family: inherit; font-size: 8px; line-height: 1.4; white-space: normal; }
+.scene :global(.risk-finalist) em { margin-top: 3px; padding: 3px 0; color: #7b887f; background: transparent; font-family: inherit; font-size: 8px; font-weight: 500; }
+.scene :global(.risk-finalist-primary.is-selected) { border-color: #bdd9eb; background: #eef7fd; box-shadow: none; transform: none; }
+.scene :global(.risk-finalist-primary.is-selected) > span { color: #2b729f; background: #dceffa; }
+.scene :global(.risk-finalist-primary.is-selected) em { color: #218652; background: transparent; }
+.scene :global(.risk-finalist-secondary.is-rejected) { border-color: #eadcda; background: #fdf9f8; box-shadow: none; transform: none; }
+.scene :global(.risk-finalist-secondary.is-rejected) > span { color: #947773; background: #f2e9e7; }
+.scene :global(.risk-finalist-secondary.is-rejected) em { color: #a15b52; background: transparent; }
+.scene :global(.risk-check-table) { margin-top: 14px; border: 0; border-radius: 0; background: #fff; }
+.scene :global(.risk-check-row) { grid-template-columns: 80px minmax(0,1fr) 80px; gap: 6px; min-height: 36px; padding: 6px 2px; opacity: .45; transform: none; }
+.scene :global(.risk-check-row.is-checked) { opacity: 1; }
+.scene :global(.risk-check-row) > span strong { color: #19231e; font-family: inherit; font-size: 10px; font-weight: 550; line-height: 1.3; white-space: normal; }
+.scene :global(.risk-check-row) > span small { margin-top: 2px; font-family: inherit; font-size: 8px; white-space: normal; }
+.scene :global(.risk-check-row) > i small { font-family: inherit; font-size: 8px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+.scene :global(.risk-check-row) > i b,
+.scene :global(.risk-check-row) > i :global(.jelly-status-image) { width: 16px; height: 16px; }
+.scene :global(.risk-check-row).current { background: #eff7fd; border-radius: 6px; }
+:global(.planning-paused) .scene :global(.risk-check-row) > i b { animation-play-state: paused; }
+@media (max-width: 700px), (max-height: 740px) {
+  .scene:global(.risk-check-stage) { padding: 16px 14px; }
+  .scene :global(.risk-finalist) { padding: 9px 8px; min-height: 76px; }
+  .scene :global(.risk-check-row) { min-height: 35px; padding-block: 5px; }
+}
+@media (max-width: 560px) {
+  .scene:global(.risk-check-stage) { padding: 14px 10px; }
+  .scene :global(.risk-finalists) { gap: 6px; align-items: stretch; }
+  .scene :global(.risk-finalist) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; padding: 7px 5px; gap: 5px; }
+  .scene :global(.risk-finalist) > span { width: 24px; height: 24px; grid-column: 1; grid-row: 1; }
+  .scene :global(.risk-finalist) div { grid-column: 1; grid-row: 2; }
+  .scene :global(.risk-finalist) strong { font-size: 9px; }
+  .scene :global(.risk-finalist) small { font-size: 7px; }
+  .scene :global(.risk-finalist) em { display: block; grid-column: 1; grid-row: 3; font-size: 7px; }
+  .scene :global(.risk-check-row) { grid-template-columns: 36px minmax(0,1fr) 36px; gap: 3px; min-height: 43px; }
+  .scene :global(.risk-check-row) > span strong { font-size: 8px; }
+  .scene :global(.risk-check-row) > span small { font-size: 6.5px; }
+  .scene :global(.risk-check-row) > i { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .scene :global(.risk-check-row) > i b { order: -1; }
+  .scene :global(.risk-check-row) > i small { font-size: 6.5px; text-align: center; }
+  .scene :global(.risk-check-row) > i b,
+  .scene :global(.risk-check-row) > i :global(.jelly-status-image) { width: 14px; height: 14px; }
+}
+.scene :global(.risk-finalist) > .avatar { width: 44px; height: 48px; grid-row: 1 / 3; border-radius: 0; background: transparent; }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 560px) {
+  .scene :global(.risk-finalist) > .avatar { width: 36px; height: 40px; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::after { animation: none !important; transition: none !important; }
+}
+
+.scene.allo :global(.risk-finalist),
+.scene.allo :global(.risk-finalist-primary.is-selected),
+.scene.allo :global(.risk-finalist-secondary.is-rejected) { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 6px 2px; }
+.scene.allo :global(.risk-finalist) > .avatar { background: transparent; box-shadow: none; }
+.allo :global(.risk-check-row).current { background: #f0f9ff; }
+.allo h2,
+.allo :global(.risk-finalist) strong,
+.allo :global(.risk-finalist) small,
+.allo :global(.risk-finalist) em,
+.allo :global(.risk-check-row) > span strong,
+.allo :global(.risk-check-row) > span small,
+.allo :global(.risk-check-row) > i small { color: #262326; }
+.allo :global(.risk-finalist-primary.is-selected) em { color: #218652; }
+.allo :global(.risk-finalist-secondary.is-rejected) em { color: #a15b52; }
+.allo :global(.risk-finalist) { grid-template-columns: 54px minmax(0,1fr); }
+.allo :global(.risk-finalist) > .avatar { width: 54px; height: 58px; background: transparent; }
+@media (max-width: 560px) {
+  .allo :global(.risk-finalist) { grid-template-columns: minmax(0,1fr); }
+  .allo :global(.risk-finalist) > .avatar { width: 42px; height: 46px; }
+}

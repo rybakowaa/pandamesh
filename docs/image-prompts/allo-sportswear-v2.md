@@ -1,0 +1,13 @@
+# Allo sportswear entry illustration
+
+Generated with the built-in image_gen tool. Final project asset: `apps/web/public/company-agents/allo-sportswear-v2.png`.
+
+Reference: `apps/web/public/company-agents/allo-v1.png`.
+
+## Scene edit prompt
+
+Use case: precise-object-edit. Asset type: square 3D illustration for the Allo sportswear brand on a company-selection webpage. Edit the supplied image. Preserve the exact cute white robot with red ears, black glossy face and red smiling eyes, its identity, friendly proportions, red-and-white color, polished soft 3D rendering and camera perspective. Replace the electronics-shop props with ONE simple sportswear clothing rail BEHIND the robot. Remove the smartphones, phone stands, laptop, headphones, electronics display furniture and plant. The robot's hands are empty. The rail has a slim pale-metal frame, a horizontal bar and hangers with clearly recognizable athletic garments: leggings, sports crop tops, thin zip-up fitted jackets, shorts and athletic trousers. Space garments so their silhouettes read clearly at small webpage thumbnail size, with garment groups visible on both sides and above the robot; do not obscure the robot's face. Keep the existing round white platform with red edging under the robot, simplify it to just the platform. Use restrained realistic clothing colors including charcoal, cream, muted rose and pale blue. No extra characters, no text, no logos, no retail signage. Clean soft studio lighting matching the reference, subtle shadows. Fully isolated scene on a genuinely transparent RGBA background (no white rectangle, no baked checkerboard). Keep the whole clothing rail and platform within frame with a little transparent margin. The result should be a coherent cute premium 3D sportswear scene, with the red robot in front and hanging sportswear directly behind it.
+
+## Final background edit prompt
+
+Use case: background-extraction. Edit ONLY the backdrop of this illustration: replace ALL gray checkerboard pixels and any gray pattern visible outside and through the clothing rack with a perfectly clean solid pure white (#FFFFFF) seamless studio background. This is a WHITE background request, NOT transparency: output RGB white background, no checkerboard anywhere. Preserve the exact red-accented smiling robot, its shape, face and size, the slim rail behind it with leggings, sports crop tops, thin zip jacket, shorts and trousers, the garment colors, hangers, and the red-edged round white platform, all in exactly the same composition. Preserve the attractive soft 3D lighting and subtle contact shadows. No added objects, no text, no logos, no frame. The outermost image corners and margins must be pure white to merge into a white website.

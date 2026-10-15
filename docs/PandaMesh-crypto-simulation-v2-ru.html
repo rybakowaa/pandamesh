@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>PandaMesh — криптографическая симуляция v2</title>
+  <style>
+    @page { size: A4; margin: 15mm 16mm 16mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #17251f; font: 10.5pt/1.48 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 7mm; font-size: 25pt; line-height: 1.1; letter-spacing: -.5px; }
+    h2 { margin: 8mm 0 3mm; padding-top: 2mm; color: #166d68; font-size: 16pt; break-after: avoid; }
+    h3 { margin: 5mm 0 2mm; font-size: 11.5pt; break-after: avoid; }
+    p { margin-bottom: 3mm; }
+    ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; }
+    li { margin: 1.5mm 0; }
+    code { padding: .4mm 1mm; border-radius: 3px; color: #155d59; background: #edf7f4; font: 8.5pt ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .cover { min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 10mm; border: 1.2mm solid #d8ece6; background: linear-gradient(145deg, #f5fbf8, #fff); break-after: page; }
+    .eyebrow { color: #16827b; font-size: 9pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .lead { max-width: 145mm; color: #41564c; font-size: 14pt; line-height: 1.45; }
+    .stamp { width: fit-content; padding: 3mm 4mm; border: .5mm solid #198078; border-radius: 4mm; color: #12645f; font-weight: 800; }
+    .small { color: #667970; font-size: 8.5pt; }
+    .callout { margin: 4mm 0; padding: 4mm 5mm; border-left: 1.2mm solid #16827b; border-radius: 0 3mm 3mm 0; background: #f1f8f6; }
+    .warning { border-left-color: #b47b18; background: #fff9ec; }
+    .flow { display: grid; grid-template-columns: 1fr 8mm 1fr 8mm 1fr; align-items: stretch; margin: 5mm 0; break-inside: avoid; }
+    .flow article { padding: 4mm; border: .5mm solid #cfe5df; border-radius: 3mm; background: #fbfefd; }
+    .flow b { display: block; margin-bottom: 2mm; color: #126b66; }
+    .arrow { display: grid; place-items: center; color: #16827b; font-size: 18pt; }
+    table { width: 100%; margin: 3mm 0 5mm; border-collapse: collapse; break-inside: avoid; }
+    th, td { padding: 2.5mm 3mm; border: .3mm solid #dbe8e3; text-align: left; vertical-align: top; }
+    th { color: #175f5b; background: #edf7f4; }
+    .page-break { break-before: page; }
+    .files { font: 8.2pt/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .footer { color: #72847b; font-size: 8pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">PandaMesh · технический отчёт</div>
+      <h1>Криптографическая<br>симуляция v2</h1>
+      <p class="lead">Что изменено в найме агента, сдаче результата, проверке и оплате — простыми словами.</p>
+      <div class="stamp">0 реальных blockchain-транзакций · 0 gas</div>
+    </div>
+    <div>
+      <p><strong>Главный результат:</strong> система ведёт себя так, будто использует дешёвую on-chain схему из трёх транзакций, но всё выполняется и хранится локально.</p>
+      <p><strong>Платный AI:</strong> OpenAI разрешён только для первоначального планирования Manager. Работа агентов, проверка, итоговое summary и расчёты оплаты — локальная симуляция.</p>
+      <p class="small">Версия отчёта: 20 августа 2026 · Protocol 2.0 · Demo Chain ID 31337</p>
+    </div>
+  </section>
+
+  <h2>1. Что было и что стало</h2>
+  <table>
+    <thead><tr><th>Раньше</th><th>Теперь</th></tr></thead>
+    <tbody>
+      <tr><td>Ledger показывал отдельные действия <code>lock</code>, <code>submit</code>, <code>release/hold</code>.</td><td>Нормальный путь явно моделирует три будущие транзакции: <code>start</code>, <code>submit</code>, <code>finalize</code>.</td></tr>
+      <tr><td>В основном сохранялись hash плана, результата и решения Trust.</td><td>Каждая запись связывает сразу набор данных: назначение, профиль, все попытки, evidence, артефакты, вердикты, summary и исход оплаты.</td></tr>
+      <tr><td>Не было протокольных подписей агента, валидаторов и Trust.</td><td>Добавлены реальные EIP-712-подписи, но на локальных тестовых идентичностях.</td></tr>
+      <tr><td>Ошибочная первая попытка могла остаться только в event log.</td><td>Все попытки входят в упорядоченный Merkle-root. Удаление или перестановка попытки меняет root.</td></tr>
+      <tr><td>Настройки окружения могли выбрать testnet adapter.</td><td>Текущий API принудительно отключает RPC и broadcast, даже если старый <code>.env</code> просит testnet/live.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Три симулируемые транзакции</h2>
+  <div class="flow">
+    <article><b>TX 1 · START</b>Задача создана, сумма заблокирована, агент назначен. Сохраняется <code>jobCommitment</code>.</article>
+    <div class="arrow">→</div>
+    <article><b>TX 2 · SUBMIT</b>Агент сдаёт финальный hash результата и подписывает <code>submissionRoot</code>.</article>
+    <div class="arrow">→</div>
+    <article><b>TX 3 · FINALIZE</b>Trust связывает проверки и summary с решением release/hold в <code>finalizationRoot</code>.</article>
+  </div>
+
+  <h3>TX 1 — начало работы</h3>
+  <p><code>jobCommitment</code> связывает ID работы, точное задание, capability агента, hash его профиля и заранее замороженный verification plan. Если после найма кто-то упростит критерии проверки или поменяет цену/задание, commitment больше не совпадёт.</p>
+
+  <h3>TX 2 — сдача результата</h3>
+  <p><code>submissionRoot</code> включает SHA-256 результата, <code>evidenceRoot</code>, <code>artifactRoot</code> и <code>attemptsRoot</code>. Агент подписывает этот root через EIP-712. Пустой файл тоже можно захешировать, поэтому hash сам по себе не доказывает качество; пустоту и соответствие требованиям обнаруживают замороженные checks. Hash доказывает другое: после проверки содержимое не подменили.</p>
+
+  <h3>TX 3 — проверка и оплата</h3>
+  <p>Каждый validator подписывает свой verdict. Их commitments складываются в <code>verdictRoot</code>. Затем <code>finalizationRoot</code> связывает результат, verdicts, решение Trust, hash финального summary Manager и исход <code>release</code> либо <code>hold</code>. Trust подписывает итог.</p>
+
+  <div class="callout"><strong>Почему это дёшево в будущем:</strong> большие файлы, evidence и полные отчёты не кладутся в blockchain. Туда достаточно записывать компактные 32-byte roots. Обычный успешный путь — три транзакции на одну внешнюю работу, независимо от количества локальных проверок и попыток исправления.</div>
+
+  <h2 class="page-break">3. Какая криптография добавлена</h2>
+  <table>
+    <thead><tr><th>Механизм</th><th>Что защищает</th><th>Простое объяснение</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SHA-256</strong></td><td>Содержимое deliverable, evidence и artifacts.</td><td>Цифровой отпечаток файла/данных. Один изменённый символ даёт другой hash.</td></tr>
+      <tr><td><strong>Keccak-256</strong></td><td>Протокольные commitments.</td><td>Собирает несколько важных hashes и параметров в один 32-byte commitment, совместимый с EVM-подходом.</td></tr>
+      <tr><td><strong>Merkle root</strong></td><td>Все попытки и все validator attestations.</td><td>Один root фиксирует целый список. Нельзя тихо удалить неудачную попытку или переставить verdicts.</td></tr>
+      <tr><td><strong>EIP-712</strong></td><td>Подписи агента, validators и Trust.</td><td>Подписывается структурированное сообщение с ролью, job ID, commitment и nonce — не просто непонятная строка.</td></tr>
+      <tr><td><strong>Job binding + nonce</strong></td><td>Replay attack.</td><td>Подпись из одной работы нельзя перенести в другую: внутри подписи зафиксирован другой job ID.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning"><strong>Важно:</strong> криптография не определяет, хороший ли текст написал агент. Она доказывает авторство симулируемой подписи, целостность и неизменность зафиксированных данных. Качество определяют checks, validators и Trust Coordinator.</div>
+
+  <h2>4. Что реально, а что симуляция</h2>
+  <table>
+    <thead><tr><th>Реально выполняется кодом</th><th>Только симулируется</th></tr></thead>
+    <tbody>
+      <tr><td>SHA-256 и Keccak-256 hashing</td><td>Blockchain и mining/consensus</td></tr>
+      <tr><td>Merkle-root calculation</td><td>Block numbers и transaction receipts</td></tr>
+      <tr><td>EIP-712 signing и signature recovery</td><td>Агенты и их кошельки/секретные ключи</td></tr>
+      <tr><td>Tamper/replay verification</td><td>TEST_USDC / TEST_EURC balances</td></tr>
+      <tr><td>Локальная база и audit events</td><td>Gas, RPC и отправка в сеть</td></tr>
+    </tbody>
+  </table>
+
+  <p>Локальные private keys намеренно выводятся детерминированно из тестовых identity. Они подходят только для демонстрации. В production подписи должны делаться настоящими агентскими wallets или защищённым KMS/HSM, а content должен храниться в доступном content-addressed storage.</p>
+
+  <h2 class="page-break">5. Защита от расходов и случайной отправки</h2>
+  <p>При запуске API применяется жёсткая demo-policy:</p>
+  <ul>
+    <li><code>SETTLEMENT_MODE=simulation</code> — никакого Base Sepolia RPC и broadcast;</li>
+    <li><code>AGENT_EXECUTION_MODE=simulation</code> — marketplace agents не вызывают OpenAI;</li>
+    <li><code>VALIDATION_MODE=simulation</code> — validators работают локально;</li>
+    <li><code>MANAGER_FINAL_SUMMARY_MODE=deterministic</code> — итог Manager не создаёт второй платный AI-вызов;</li>
+    <li>Market и On-chain runtimes принудительно работают в fallback и не собирают внешние данные.</li>
+  </ul>
+  <p>Поэтому API key может использоваться только на первой стадии Manager planning. Даже значения <code>testnet</code> и <code>live</code> в старом локальном <code>.env</code> перезаписываются безопасной policy.</p>
+
+  <h2>6. Что проверено тестами</h2>
+  <ul>
+    <li>валидная EIP-712-подпись успешно восстанавливается;</li>
+    <li>изменение commitment ломает проверку подписи;</li>
+    <li>подпись нельзя replay на другой job ID;</li>
+    <li>удаление или перестановка attempt меняет Merkle root;</li>
+    <li>при rework сохраняются обе попытки, а не только исправленная;</li>
+    <li>успешный внешний escrow проходит <code>start → submit → finalize</code>;</li>
+    <li>опасные env-настройки принудительно заменяются demo-only policy.</li>
+  </ul>
+
+  <h2>7. Основные изменённые файлы</h2>
+  <div class="files">
+    apps/api/src/simulation-crypto.ts — hashing, Merkle, EIP-712<br>
+    apps/api/src/demo-runtime-policy.ts — запрет post-planning live/RPC<br>
+    apps/api/src/repository.ts — commitments, attempts, signatures, ledger<br>
+    apps/api/src/db.ts — схема protocol v2 и attempt history<br>
+    apps/api/src/server.ts — принудительная demo-only конфигурация<br>
+    packages/shared/src/index.ts — API-типы новых commitments<br>
+    apps/web/app/page.tsx — отображение TX 1/2/3, roots и signers<br>
+    apps/api/src/*simulation*.test.ts — tamper/replay/policy tests<br>
+    README.md и .env.example — актуальные правила режима
+  </div>
+
+  <h2>Итог</h2>
+  <p>Теперь демонстрация моделирует именно ту архитектуру, которую разумно переносить в production: подробные данные off-chain, компактные commitments on-chain, подписанные участниками решения и всего три normal-path транзакции. Сейчас сеть не используется, денег и gas нет, а платным остаётся только первоначальное планирование Manager.</p>
+  <p class="footer">PandaMesh Cryptographic Simulation v2 · локальная демонстрация, не blockchain receipt и не доказательство реальной оплаты.</p>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.trigger.trigger { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-width: 0; padding: 15px 12px; border: 1px solid #d5a9bf; border-radius: 13px; background: #fff3f8; color: #32242d; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 3px 12px #a46f8a0d; transition: background .2s, box-shadow .2s; }
+.trigger.trigger:hover { background: #fbe4ef; box-shadow: 0 6px 20px #a46f8a20; transform: translateY(-2px); }
+.trigger.trigger:focus-visible { outline: 2px solid #a75f85; outline-offset: 4px; }
+.trigger .hint { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; color: #8c426a; font-size: 10px; font-weight: 600; line-height: 1.4; }
+.trigger .hint svg { width: 13px; height: 13px; color: currentColor; stroke-width: 1.8; }
+.trigger.trigger > svg { color: #a1728c; }
+.trigger.trigger > span:not(.hint) { color: #81747c; }
+.inviting { animation: invite 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.inviting:hover, .inviting:focus-visible { animation-play-state: paused; }
+.gallery { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 40px 40px; border: 0; background: transparent; color: #262c30; overflow-y: auto; overscroll-behavior: contain; }
+.gallery::backdrop { background: rgb(241 245 247 / 70%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: backdropIn .3s ease both; }
+.galleryHeader { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; width: min(100%, 1280px); margin: 0 auto; padding: 38px 0 26px; }
+.galleryHeader > div > span { font-size: 10px; font-weight: 600; letter-spacing: .12em; color: #5c7180; }
+.galleryHeader h2 { margin: 9px 0 6px; font-size: clamp(26px, 3vw, 38px); font-weight: 550; line-height: 1.15; letter-spacing: -.045em; }
+.galleryHeader p { margin: 0; font-size: 12px; color: #657077; }
+.close { position: fixed; top: 30px; right: max(24px, calc((100vw - 1360px) / 2)); z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d4dce1; border-radius: 50%; color: #2b353c; background: #fcfeff; cursor: pointer; box-shadow: 0 4px 16px #303e480d; transition: background .2s, transform .2s; }
+.close:hover { background: #e8f1f7; transform: rotate(6deg); }
+.close:focus-visible { outline: 2px solid #5f89a7; outline-offset: 4px; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 22px 18px; width: min(100%, 1280px); margin: 0 auto; }
+.card { min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgb(255 255 255 / 80%); border-radius: 18px; background: #fff; box-shadow: 0 12px 35px #404c5514, 0 2px 6px #404c5508; animation: cardIn .55s var(--card-delay) cubic-bezier(.2, .75, .25, 1) both; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.card figcaption { display: flex; align-items: center; gap: 11px; padding: 13px 15px 16px; }
+.card figcaption > span { color: #99a8b3; font-size: 11px; font-variant-numeric: tabular-nums; }
+.card strong { display: block; color: #2e363b; font-size: 15px; font-weight: 550; }
+.card small { display: block; margin-top: 4px; color: #78848c; font-size: 10px; }
+@keyframes invite { 0%, 50%, 100% { transform: translateY(0) rotate(0); } 18% { transform: translateY(-11px) rotate(-1.5deg); } 34% { transform: translateY(0) rotate(1deg); } 66% { transform: translateY(-7px) rotate(1.5deg); } 82% { transform: translateY(0) rotate(-.7deg); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(32px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1099px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 699px) { .gallery { padding: 0 16px 28px; }.galleryHeader { padding: 28px 52px 22px 0; }.galleryHeader > div > span { font-size: 8px; }.close { top: 23px; right: 16px; }.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }.card { border-radius: 14px; }.card figcaption { padding: 10px 11px 13px; gap: 8px; }.card strong { font-size: 13px; }.card small { font-size: 9px; } }
+@media (max-width: 379px) { .grid { grid-template-columns: 1fr; } }
+@container (max-width: 280px) { .trigger.trigger { display: grid; grid-template-columns: 22px 1fr; padding: 8px; gap: 4px 7px; }.trigger > svg { grid-row: span 3; }.trigger .hint { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .inviting, .card, .gallery::backdrop { animation: none; }.trigger.trigger, .close { transition: none; } }

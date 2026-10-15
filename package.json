@@ -1,0 +1,20 @@
+{
+  "name": "pandamesh",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "catalog:generate": "node marketplace/generate-catalog.mjs",
+    "dev": "npm run build -w @pandamesh/shared && concurrently -n api,web -c cyan,green \"npm run dev -w @pandamesh/api\" \"npm run dev -w @pandamesh/web\"",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "typescript": "latest"
+  }
+}

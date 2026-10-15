@@ -1,0 +1,24 @@
+.about { text-align: left; }
+.back { display: inline-flex; align-items: center; gap: 9px; border: 0; padding: 9px 0; background: none; color: #516a59; font: inherit; font-size: 13px; cursor: pointer; }
+.back:hover { color: #243d2e; }
+.heading { margin-top: 25px; }
+.about .heading h1 { margin-bottom: 20px; font-size: clamp(30px, 4vw, 43px); line-height: 1.14; letter-spacing: -.045em; }
+.heading p { margin: 0 0 15px; color: #5c6c61; font-size: 15px; line-height: 1.8; }
+.heading p:first-of-type { color: #334f3e; font-size: 18px; line-height: 1.65; }
+.journey { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; margin: 27px 0 8px; padding: 19px 0; border-top: 1px solid #d7e0d9; border-bottom: 1px solid #d7e0d9; }
+.journey li { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 550; color: #395a44; }
+.journey li:last-child { flex: 0; }
+.journey svg { flex-shrink: 0; color: #789380; }
+.technologies > section { display: grid; grid-template-columns: 27px minmax(0, 1fr); gap: 17px; padding: 25px 0 0; }
+.technologies > section > svg { margin-top: 2px; color: #5f8069; }
+.about h2 { margin: 0 0 9px; font-size: 18px; font-weight: 550; letter-spacing: -.02em; color: #2e4b38; }
+.technologies p, .demo p { margin: 0; color: #5c6c61; font-size: 14px; line-height: 1.8; }
+.demo { margin-top: 30px; padding: 22px 24px; border: 1px solid #dce5dd; border-radius: 16px; background: rgb(240 246 239 / 75%); }
+.demo h2 { font-size: 15px; }
+.demo p { font-size: 13px; }
+.action { display: flex; justify-content: center; margin-top: 28px; }
+.action button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; width: min(240px, 100%); min-height: 52px; padding: 0 25px; border: 0; border-radius: 26px; background: #1d1d1d; color: #f5f5f5; font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; transition: background .2s; }
+.action button:hover { background: #303a33; }
+.back:focus-visible, .action button:focus-visible { outline: 2px solid #678e72; outline-offset: 5px; }
+@media (max-width: 600px) { .heading { margin-top: 20px; }.heading p { font-size: 14px; }.heading p:first-of-type { font-size: 17px; }.technologies > section { gap: 12px; grid-template-columns: 23px minmax(0, 1fr); }.about h2 { font-size: 17px; }.technologies p { font-size: 13px; }.journey { gap: 6px; }.journey li { gap: 6px; font-size: 11px; }.journey svg { width: 12px; }.demo { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .action button { transition: none; } }

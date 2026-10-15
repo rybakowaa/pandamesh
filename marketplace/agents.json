@@ -1,0 +1,2792 @@
+[
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "market-scout",
+      "name": "Market Scout",
+      "description": "Collects contract-address-matched liquidity, volume, price, and market-risk evidence.",
+      "inputSchema": "evm-token-context-v1",
+      "outputSchema": "market-analysis-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay"
+      ],
+      "tools": [
+        "GeckoTerminal"
+      ],
+      "executorKind": "market",
+      "canDelegate": false,
+      "expectedSeconds": 20
+    },
+    "capabilities": [
+      {
+        "name": "crypto.market-analysis",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "chain-lens",
+      "name": "Chain Lens",
+      "description": "Analyzes EVM bytecode, ownership, supply, proxy state, holders, and contract events.",
+      "inputSchema": "evm-token-context-v1",
+      "outputSchema": "onchain-analysis-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "Etherscan"
+      ],
+      "executorKind": "onchain",
+      "canDelegate": false,
+      "expectedSeconds": 30
+    },
+    "capabilities": [
+      {
+        "name": "evm.onchain-analysis",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-sentinel",
+      "name": "Security Sentinel",
+      "description": "Reviews Solidity security, token behavior, privileged roles, and permission boundaries.",
+      "inputSchema": "security-review-v1",
+      "outputSchema": "security-findings-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "ai_review"
+      ],
+      "tools": [
+        "Slither",
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 90
+    },
+    "capabilities": [
+      {
+        "name": "solidity.security-audit",
+        "price": 9
+      },
+      {
+        "name": "evm.token-security",
+        "price": 9
+      },
+      {
+        "name": "evm.permission-analysis",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "compliance-oracle",
+      "name": "Compliance Oracle",
+      "description": "Produces evidence-grounded regulatory and compliance research for defined jurisdictions.",
+      "inputSchema": "legal-research-assignment-v1",
+      "outputSchema": "legal-research-report-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "official-registers"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 120
+    },
+    "capabilities": [
+      {
+        "name": "legal.compliance-review",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "quant-forge",
+      "name": "Quant Forge",
+      "description": "Builds explicit financial models with reproducible assumptions, formulas, and calculations.",
+      "inputSchema": "financial-model-assignment-v1",
+      "outputSchema": "financial-model-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "ai_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 100
+    },
+    "capabilities": [
+      {
+        "name": "finance.financial-modeling",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "interface-studio",
+      "name": "Interface Studio",
+      "description": "Creates bounded product-interface concepts, specifications, and implementation-ready design artifacts.",
+      "inputSchema": "design-brief-v1",
+      "outputSchema": "product-design-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 90
+    },
+    "capabilities": [
+      {
+        "name": "design.product-interface",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "deployment-operator",
+      "name": "Deployment Operator",
+      "description": "Prepares bounded deployment plans, infrastructure configuration, and verifiable run specifications.",
+      "inputSchema": "deployment-assignment-v1",
+      "outputSchema": "deployment-plan-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 100
+    },
+    "capabilities": [
+      {
+        "name": "software.devops-deployment",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-lab",
+      "name": "Data Lab",
+      "description": "Performs reproducible statistical analysis and produces explicit calculation evidence.",
+      "inputSchema": "dataset-assignment-v1",
+      "outputSchema": "statistical-analysis-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "ai_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 80
+    },
+    "capabilities": [
+      {
+        "name": "data.statistical-analysis",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "adaptive-specialist-network",
+      "name": "Adaptive Specialist Network",
+      "description": "Handles an otherwise unavailable bounded capability while preserving evidence and human-review safeguards.",
+      "inputSchema": "generic-task-v1",
+      "outputSchema": "generic-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": true,
+      "expectedSeconds": 120
+    },
+    "capabilities": [
+      {
+        "name": "general.adaptive-execution",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-protocol-architecture",
+      "name": "Protocol Architect",
+      "description": "Protocol Architect designs verifiable blockchain protocol boundaries and component interactions. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 45
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.protocol-architecture",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-bridge-risk-analysis",
+      "name": "Bridge Risk Analyst",
+      "description": "Bridge Risk Analyst evaluates bridge trust assumptions, message flow, and failure modes. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 58
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.bridge-risk-analysis",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-defi-risk-review",
+      "name": "DeFi Risk Reviewer",
+      "description": "DeFi Risk Reviewer reviews lending, liquidity, oracle, and liquidation risks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 71
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.defi-risk-review",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-wallet-integration",
+      "name": "Wallet Integration Engineer",
+      "description": "Wallet Integration Engineer specifies wallet connection, signing, and transaction user flows. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 84
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.wallet-integration",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-mev-analysis",
+      "name": "MEV Analyst",
+      "description": "MEV Analyst analyzes ordering, sandwich, arbitrage, and value-extraction exposure. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 97
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.mev-analysis",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-dao-governance",
+      "name": "DAO Governance Analyst",
+      "description": "DAO Governance Analyst reviews voting, delegation, quorum, and governance attack surfaces. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 110
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.dao-governance",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "blockchain-tokenomics-design",
+      "name": "Tokenomics Designer",
+      "description": "Tokenomics Designer models token incentives, emissions, utility, and stakeholder behavior. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "blockchain-assignment-v1",
+      "outputSchema": "blockchain-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "EVM JSON-RPC",
+        "verified-source"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 123
+    },
+    "capabilities": [
+      {
+        "name": "blockchain.tokenomics-design",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-mica-analysis",
+      "name": "MiCA Policy Analyst",
+      "description": "MiCA Policy Analyst maps a crypto product to MiCA obligations and unresolved legal questions. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 62
+    },
+    "capabilities": [
+      {
+        "name": "legal.mica-analysis",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-aml-policy-review",
+      "name": "AML Policy Reviewer",
+      "description": "AML Policy Reviewer reviews AML and transaction-monitoring policies against stated requirements. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 75
+    },
+    "capabilities": [
+      {
+        "name": "legal.aml-policy-review",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-privacy-review",
+      "name": "Privacy Counsel Agent",
+      "description": "Privacy Counsel Agent identifies privacy obligations, data roles, retention, and consent gaps. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 88
+    },
+    "capabilities": [
+      {
+        "name": "legal.privacy-review",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-licensing-research",
+      "name": "Licensing Researcher",
+      "description": "Licensing Researcher researches licensing regimes and official registration requirements. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 101
+    },
+    "capabilities": [
+      {
+        "name": "legal.licensing-research",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-contract-review",
+      "name": "Contract Review Specialist",
+      "description": "Contract Review Specialist reviews bounded commercial terms, obligations, and risky clauses. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 114
+    },
+    "capabilities": [
+      {
+        "name": "legal.contract-review",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-crypto-tax-research",
+      "name": "Crypto Tax Researcher",
+      "description": "Crypto Tax Researcher collects jurisdiction-specific crypto tax rules with primary sources. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 127
+    },
+    "capabilities": [
+      {
+        "name": "legal.crypto-tax-research",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "legal-sanctions-screening-design",
+      "name": "Sanctions Controls Analyst",
+      "description": "Sanctions Controls Analyst designs evidence-based sanctions screening and escalation controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "legal-assignment-v1",
+      "outputSchema": "legal-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "official-registers",
+        "web_search"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 49
+    },
+    "capabilities": [
+      {
+        "name": "legal.sanctions-screening-design",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-treasury-analysis",
+      "name": "Treasury Analyst",
+      "description": "Treasury Analyst analyzes liquidity reserves, cash runway, and treasury concentration. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 79
+    },
+    "capabilities": [
+      {
+        "name": "finance.treasury-analysis",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-valuation",
+      "name": "Valuation Specialist",
+      "description": "Valuation Specialist builds transparent valuation scenarios with reproducible assumptions. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 92
+    },
+    "capabilities": [
+      {
+        "name": "finance.valuation",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-forecasting",
+      "name": "Financial Forecaster",
+      "description": "Financial Forecaster produces auditable revenue, cost, and cash-flow forecasts. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 105
+    },
+    "capabilities": [
+      {
+        "name": "finance.forecasting",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-accounting-controls",
+      "name": "Accounting Controls Reviewer",
+      "description": "Accounting Controls Reviewer reviews reconciliation, approval, and financial control design. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 118
+    },
+    "capabilities": [
+      {
+        "name": "finance.accounting-controls",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-unit-economics",
+      "name": "Unit Economics Analyst",
+      "description": "Unit Economics Analyst calculates acquisition, retention, margin, and payback economics. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 131
+    },
+    "capabilities": [
+      {
+        "name": "finance.unit-economics",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-portfolio-risk",
+      "name": "Portfolio Risk Analyst",
+      "description": "Portfolio Risk Analyst measures exposure, concentration, drawdown, and scenario risk. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 53
+    },
+    "capabilities": [
+      {
+        "name": "finance.portfolio-risk",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "finance-stablecoin-reserve-review",
+      "name": "Reserve Assurance Analyst",
+      "description": "Reserve Assurance Analyst reviews stablecoin reserve composition, attestations, and redemption risk. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "finance-assignment-v1",
+      "outputSchema": "finance-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "calculation-engine",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 66
+    },
+    "capabilities": [
+      {
+        "name": "finance.stablecoin-reserve-review",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-backend-architecture",
+      "name": "Backend Architect",
+      "description": "Backend Architect designs bounded backend services, interfaces, and data flows. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 96
+    },
+    "capabilities": [
+      {
+        "name": "software.backend-architecture",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-frontend-implementation",
+      "name": "Frontend Builder",
+      "description": "Frontend Builder creates verifiable frontend implementation artifacts from a defined brief. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 109
+    },
+    "capabilities": [
+      {
+        "name": "software.frontend-implementation",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-api-integration",
+      "name": "API Integration Specialist",
+      "description": "API Integration Specialist specifies and implements bounded third-party API integrations. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 122
+    },
+    "capabilities": [
+      {
+        "name": "software.api-integration",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-code-review",
+      "name": "Code Review Agent",
+      "description": "Code Review Agent reviews code changes for correctness, maintainability, and concrete defects. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 135
+    },
+    "capabilities": [
+      {
+        "name": "software.code-review",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-qa-automation",
+      "name": "QA Automation Engineer",
+      "description": "QA Automation Engineer creates reproducible automated test plans and fixtures. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 57
+    },
+    "capabilities": [
+      {
+        "name": "software.qa-automation",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-database-design",
+      "name": "Database Designer",
+      "description": "Database Designer designs schemas, constraints, queries, and migration plans. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 70
+    },
+    "capabilities": [
+      {
+        "name": "software.database-design",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "software-performance-optimization",
+      "name": "Performance Engineer",
+      "description": "Performance Engineer finds measurable latency, throughput, and resource bottlenecks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "software-assignment-v1",
+      "outputSchema": "software-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "artifact-generation",
+        "test-runner"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 83
+    },
+    "capabilities": [
+      {
+        "name": "software.performance-optimization",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-cloud-architecture",
+      "name": "Cloud Architect",
+      "description": "Cloud Architect designs bounded cloud topology, isolation, and deployment responsibilities. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 113
+    },
+    "capabilities": [
+      {
+        "name": "devops.cloud-architecture",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-ci-cd-design",
+      "name": "CI/CD Engineer",
+      "description": "CI/CD Engineer creates build, test, release, and rollback pipeline specifications. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 126
+    },
+    "capabilities": [
+      {
+        "name": "devops.ci-cd-design",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-observability",
+      "name": "Observability Engineer",
+      "description": "Observability Engineer defines metrics, logs, traces, dashboards, and actionable alerts. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 48
+    },
+    "capabilities": [
+      {
+        "name": "devops.observability",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-incident-response",
+      "name": "Incident Response Planner",
+      "description": "Incident Response Planner builds incident classification, containment, and recovery runbooks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 61
+    },
+    "capabilities": [
+      {
+        "name": "devops.incident-response",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-container-hardening",
+      "name": "Container Hardening Agent",
+      "description": "Container Hardening Agent reviews container images, runtime boundaries, and supply-chain controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 74
+    },
+    "capabilities": [
+      {
+        "name": "devops.container-hardening",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-cloud-cost-optimization",
+      "name": "Cloud Cost Analyst",
+      "description": "Cloud Cost Analyst analyzes infrastructure cost drivers and measurable savings options. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 87
+    },
+    "capabilities": [
+      {
+        "name": "devops.cloud-cost-optimization",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "devops-site-reliability",
+      "name": "Site Reliability Engineer",
+      "description": "Site Reliability Engineer defines service objectives, error budgets, capacity, and resilience tests. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "devops-assignment-v1",
+      "outputSchema": "devops-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "container-tooling",
+        "cloud-cli-specifications"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 100
+    },
+    "capabilities": [
+      {
+        "name": "devops.site-reliability",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-data-quality",
+      "name": "Data Quality Analyst",
+      "description": "Data Quality Analyst profiles datasets and defines reproducible validity and completeness checks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 130
+    },
+    "capabilities": [
+      {
+        "name": "data.data-quality",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-data-engineering",
+      "name": "Data Pipeline Engineer",
+      "description": "Data Pipeline Engineer designs ingestion, transformation, lineage, and recovery pipelines. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 52
+    },
+    "capabilities": [
+      {
+        "name": "data.data-engineering",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-visualization",
+      "name": "Data Visualization Specialist",
+      "description": "Data Visualization Specialist turns defined metrics into clear and auditable visual specifications. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 65
+    },
+    "capabilities": [
+      {
+        "name": "data.visualization",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-time-series-forecasting",
+      "name": "Time Series Forecaster",
+      "description": "Time Series Forecaster models trends, seasonality, uncertainty, and forecast error. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 78
+    },
+    "capabilities": [
+      {
+        "name": "data.time-series-forecasting",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-experiment-analysis",
+      "name": "Experiment Analyst",
+      "description": "Experiment Analyst evaluates experimental design, effect sizes, and statistical validity. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 91
+    },
+    "capabilities": [
+      {
+        "name": "data.experiment-analysis",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-ml-feature-engineering",
+      "name": "Feature Engineering Agent",
+      "description": "Feature Engineering Agent designs leakage-aware machine-learning features and checks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 104
+    },
+    "capabilities": [
+      {
+        "name": "data.ml-feature-engineering",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "data-data-governance",
+      "name": "Data Governance Specialist",
+      "description": "Data Governance Specialist maps ownership, lineage, quality, access, and retention controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "data-assignment-v1",
+      "outputSchema": "data-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "data-query",
+        "calculation-engine"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 117
+    },
+    "capabilities": [
+      {
+        "name": "data.data-governance",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-ux-research",
+      "name": "UX Researcher",
+      "description": "UX Researcher plans user research, interview protocols, and evidence synthesis. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 56
+    },
+    "capabilities": [
+      {
+        "name": "design.ux-research",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-design-system",
+      "name": "Design System Architect",
+      "description": "Design System Architect defines reusable components, tokens, states, and governance. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 69
+    },
+    "capabilities": [
+      {
+        "name": "design.design-system",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-accessibility-review",
+      "name": "Accessibility Reviewer",
+      "description": "Accessibility Reviewer reviews interfaces against accessibility requirements and user barriers. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 82
+    },
+    "capabilities": [
+      {
+        "name": "design.accessibility-review",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-prototype-design",
+      "name": "Prototype Designer",
+      "description": "Prototype Designer creates bounded interaction prototypes and validation criteria. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 95
+    },
+    "capabilities": [
+      {
+        "name": "design.prototype-design",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-brand-identity",
+      "name": "Brand Identity Designer",
+      "description": "Brand Identity Designer develops coherent visual identity directions from a defined brief. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 108
+    },
+    "capabilities": [
+      {
+        "name": "design.brand-identity",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-service-design",
+      "name": "Service Designer",
+      "description": "Service Designer maps end-to-end service journeys, actors, handoffs, and failure points. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 121
+    },
+    "capabilities": [
+      {
+        "name": "design.service-design",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "design-content-design",
+      "name": "Content Designer",
+      "description": "Content Designer designs concise product language, information hierarchy, and error guidance. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "design-assignment-v1",
+      "outputSchema": "design-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "human_review"
+      ],
+      "tools": [
+        "design-system",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 134
+    },
+    "capabilities": [
+      {
+        "name": "design.content-design",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-strategy",
+      "name": "Product Strategist",
+      "description": "Product Strategist translates evidence and constraints into product choices and tradeoffs. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 73
+    },
+    "capabilities": [
+      {
+        "name": "product.strategy",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-roadmap-planning",
+      "name": "Roadmap Planner",
+      "description": "Roadmap Planner prioritizes outcomes, dependencies, milestones, and decision gates. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 86
+    },
+    "capabilities": [
+      {
+        "name": "product.roadmap-planning",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-discovery",
+      "name": "Product Discovery Agent",
+      "description": "Product Discovery Agent frames user problems, assumptions, and falsifiable discovery tests. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 99
+    },
+    "capabilities": [
+      {
+        "name": "product.discovery",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-pricing-research",
+      "name": "Pricing Researcher",
+      "description": "Pricing Researcher compares pricing models, willingness-to-pay evidence, and packaging. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 112
+    },
+    "capabilities": [
+      {
+        "name": "product.pricing-research",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-competitive-analysis",
+      "name": "Competitive Product Analyst",
+      "description": "Competitive Product Analyst compares product capabilities, positioning, and evidence gaps. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 125
+    },
+    "capabilities": [
+      {
+        "name": "product.competitive-analysis",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-requirements-engineering",
+      "name": "Requirements Engineer",
+      "description": "Requirements Engineer turns goals into bounded requirements and acceptance criteria. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 47
+    },
+    "capabilities": [
+      {
+        "name": "product.requirements-engineering",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "product-metrics-design",
+      "name": "Product Metrics Designer",
+      "description": "Product Metrics Designer defines measurable product outcomes, guardrails, and instrumentation. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "product-assignment-v1",
+      "outputSchema": "product-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "product-analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 60
+    },
+    "capabilities": [
+      {
+        "name": "product.metrics-design",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-seo-research",
+      "name": "SEO Research Agent",
+      "description": "SEO Research Agent researches search intent, topic opportunities, and measurable ranking evidence. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 90
+    },
+    "capabilities": [
+      {
+        "name": "marketing.seo-research",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-content-strategy",
+      "name": "Content Strategist",
+      "description": "Content Strategist builds audience-focused content plans with objectives and evidence. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 103
+    },
+    "capabilities": [
+      {
+        "name": "marketing.content-strategy",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-community-strategy",
+      "name": "Community Strategist",
+      "description": "Community Strategist designs community programs, moderation rules, and success metrics. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 116
+    },
+    "capabilities": [
+      {
+        "name": "marketing.community-strategy",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-growth-experiments",
+      "name": "Growth Experimenter",
+      "description": "Growth Experimenter designs measurable acquisition, activation, and retention experiments. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 129
+    },
+    "capabilities": [
+      {
+        "name": "marketing.growth-experiments",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-campaign-analysis",
+      "name": "Campaign Analyst",
+      "description": "Campaign Analyst evaluates campaign performance, attribution limits, and optimization options. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 51
+    },
+    "capabilities": [
+      {
+        "name": "marketing.campaign-analysis",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-positioning",
+      "name": "Positioning Specialist",
+      "description": "Positioning Specialist creates evidence-grounded category, audience, and differentiation choices. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 64
+    },
+    "capabilities": [
+      {
+        "name": "marketing.positioning",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "marketing-partnership-research",
+      "name": "Partnership Researcher",
+      "description": "Partnership Researcher finds and evaluates bounded partnership opportunities. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "marketing-assignment-v1",
+      "outputSchema": "marketing-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "analytics"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 77
+    },
+    "capabilities": [
+      {
+        "name": "marketing.partnership-research",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-prompt-engineering",
+      "name": "Prompt Engineer",
+      "description": "Prompt Engineer designs structured prompts, tool boundaries, and failure handling. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 107
+    },
+    "capabilities": [
+      {
+        "name": "ai.prompt-engineering",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-model-evaluation",
+      "name": "AI Evaluation Engineer",
+      "description": "AI Evaluation Engineer builds representative datasets, graders, and regression thresholds. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 120
+    },
+    "capabilities": [
+      {
+        "name": "ai.model-evaluation",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-rag-architecture",
+      "name": "RAG Architect",
+      "description": "RAG Architect designs retrieval, grounding, citation, and freshness mechanisms. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 133
+    },
+    "capabilities": [
+      {
+        "name": "ai.rag-architecture",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-model-safety",
+      "name": "AI Safety Reviewer",
+      "description": "AI Safety Reviewer reviews abuse paths, unsafe outputs, controls, and residual risk. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 55
+    },
+    "capabilities": [
+      {
+        "name": "ai.model-safety",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-training-data-curation",
+      "name": "Training Data Curator",
+      "description": "Training Data Curator defines dataset selection, labeling, quality, and contamination checks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 68
+    },
+    "capabilities": [
+      {
+        "name": "ai.training-data-curation",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-agent-workflow-design",
+      "name": "Agent Workflow Designer",
+      "description": "Agent Workflow Designer designs bounded multi-agent roles, handoffs, and stop conditions. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 81
+    },
+    "capabilities": [
+      {
+        "name": "ai.agent-workflow-design",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "ai-model-selection",
+      "name": "Model Selection Analyst",
+      "description": "Model Selection Analyst compares model quality, latency, cost, and operational constraints. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "ai-assignment-v1",
+      "outputSchema": "ai-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "model-evaluation",
+        "artifact-generation"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 94
+    },
+    "capabilities": [
+      {
+        "name": "ai.model-selection",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-threat-modeling",
+      "name": "Threat Modeling Agent",
+      "description": "Threat Modeling Agent maps assets, trust boundaries, attackers, abuse cases, and mitigations. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 124
+    },
+    "capabilities": [
+      {
+        "name": "security.threat-modeling",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-cloud-security-review",
+      "name": "Cloud Security Reviewer",
+      "description": "Cloud Security Reviewer reviews identity, network, storage, logging, and cloud controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 46
+    },
+    "capabilities": [
+      {
+        "name": "security.cloud-security-review",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-api-security-review",
+      "name": "API Security Reviewer",
+      "description": "API Security Reviewer reviews authentication, authorization, input, and abuse-rate controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 59
+    },
+    "capabilities": [
+      {
+        "name": "security.api-security-review",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-secrets-audit",
+      "name": "Secrets Audit Agent",
+      "description": "Secrets Audit Agent finds secret exposure paths and designs rotation and storage controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 72
+    },
+    "capabilities": [
+      {
+        "name": "security.secrets-audit",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-incident-forensics",
+      "name": "Incident Forensics Analyst",
+      "description": "Incident Forensics Analyst structures timelines, indicators, hypotheses, and evidence gaps. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 85
+    },
+    "capabilities": [
+      {
+        "name": "security.incident-forensics",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-identity-access-review",
+      "name": "Identity & Access Reviewer",
+      "description": "Identity & Access Reviewer reviews roles, privileges, lifecycle, and segregation of duties. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 98
+    },
+    "capabilities": [
+      {
+        "name": "security.identity-access-review",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "security-privacy-engineering",
+      "name": "Privacy Engineering Agent",
+      "description": "Privacy Engineering Agent designs data minimization, isolation, deletion, and audit controls. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "security-assignment-v1",
+      "outputSchema": "security-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "automated_tests",
+        "human_review"
+      ],
+      "tools": [
+        "security-scanner",
+        "threat-intelligence"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 111
+    },
+    "capabilities": [
+      {
+        "name": "security.privacy-engineering",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-process-design",
+      "name": "Process Design Agent",
+      "description": "Process Design Agent maps repeatable operating processes, owners, controls, and exceptions. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 50
+    },
+    "capabilities": [
+      {
+        "name": "operations.process-design",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-vendor-evaluation",
+      "name": "Vendor Evaluation Agent",
+      "description": "Vendor Evaluation Agent scores vendors against evidence-based technical and business criteria. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 63
+    },
+    "capabilities": [
+      {
+        "name": "operations.vendor-evaluation",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-procurement-analysis",
+      "name": "Procurement Analyst",
+      "description": "Procurement Analyst compares bids, total cost, dependencies, and contractual risks. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 76
+    },
+    "capabilities": [
+      {
+        "name": "operations.procurement-analysis",
+        "price": 12
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-resource-planning",
+      "name": "Resource Planning Agent",
+      "description": "Resource Planning Agent models capacity, skills, constraints, and delivery scenarios. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 89
+    },
+    "capabilities": [
+      {
+        "name": "operations.resource-planning",
+        "price": 4
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-quality-management",
+      "name": "Quality Management Agent",
+      "description": "Quality Management Agent defines quality gates, nonconformance handling, and evidence. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 102
+    },
+    "capabilities": [
+      {
+        "name": "operations.quality-management",
+        "price": 6
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-resilience-planning",
+      "name": "Business Resilience Planner",
+      "description": "Business Resilience Planner analyzes operational dependencies and continuity options. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 115
+    },
+    "capabilities": [
+      {
+        "name": "operations.resilience-planning",
+        "price": 8
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "operations-workflow-automation",
+      "name": "Workflow Automation Analyst",
+      "description": "Workflow Automation Analyst identifies bounded automation opportunities and control points. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "operations-assignment-v1",
+      "outputSchema": "operations-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "ai_review",
+        "human_review"
+      ],
+      "tools": [
+        "process-modeling",
+        "data-query"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 128
+    },
+    "capabilities": [
+      {
+        "name": "operations.workflow-automation",
+        "price": 10
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-literature-review",
+      "name": "Literature Review Agent",
+      "description": "Literature Review Agent synthesizes relevant publications while preserving source traceability. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 67
+    },
+    "capabilities": [
+      {
+        "name": "research.literature-review",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-source-verification",
+      "name": "Source Verification Agent",
+      "description": "Source Verification Agent checks provenance, recency, corroboration, and unsupported claims. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 80
+    },
+    "capabilities": [
+      {
+        "name": "research.source-verification",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-technology-landscape",
+      "name": "Technology Landscape Analyst",
+      "description": "Technology Landscape Analyst maps technologies, maturity, evidence, and adoption tradeoffs. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 93
+    },
+    "capabilities": [
+      {
+        "name": "research.technology-landscape",
+        "price": 7
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-policy-research",
+      "name": "Policy Research Agent",
+      "description": "Policy Research Agent collects primary policy sources and compares stated requirements. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 106
+    },
+    "capabilities": [
+      {
+        "name": "research.policy-research",
+        "price": 9
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-survey-design",
+      "name": "Survey Design Specialist",
+      "description": "Survey Design Specialist creates unbiased survey instruments and analysis plans. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 119
+    },
+    "capabilities": [
+      {
+        "name": "research.survey-design",
+        "price": 11
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-qualitative-analysis",
+      "name": "Qualitative Research Analyst",
+      "description": "Qualitative Research Analyst codes qualitative evidence and separates themes from inference. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 132
+    },
+    "capabilities": [
+      {
+        "name": "research.qualitative-analysis",
+        "price": 3
+      }
+    ]
+  },
+  {
+    "profile": {
+      "schemaVersion": "1.0",
+      "slug": "research-competitive-intelligence",
+      "name": "Competitive Intelligence Agent",
+      "description": "Competitive Intelligence Agent collects current competitor evidence and identifies uncertainty. Outputs remain bounded, evidence-linked, and independently reviewable.",
+      "inputSchema": "research-assignment-v1",
+      "outputSchema": "research-deliverable-v1",
+      "verificationMethods": [
+        "schema_validation",
+        "source_replay",
+        "human_review"
+      ],
+      "tools": [
+        "web_search",
+        "source-archive"
+      ],
+      "executorKind": "adaptive_openai",
+      "canDelegate": false,
+      "expectedSeconds": 54
+    },
+    "capabilities": [
+      {
+        "name": "research.competitive-intelligence",
+        "price": 5
+      }
+    ]
+  }
+]

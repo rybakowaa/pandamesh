@@ -1,0 +1,5 @@
+.pending { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 10px; color: #687c8b; }
+.pending button, .error button { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 7px 11px; border: 1px solid #cfdfeb; border-radius: 999px; background: #f2f8fc; color: #3c627f; font: inherit; cursor: pointer; }
+.pending button:hover, .error button:hover { background: #e6f1f9; }
+.pending button:focus-visible, .error button:focus-visible { outline: 2px solid #769cb8; outline-offset: 3px; }
+.error { margin: 0; color: #983f55; font-size: 11px; }

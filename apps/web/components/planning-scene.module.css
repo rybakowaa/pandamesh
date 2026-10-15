@@ -1,0 +1,75 @@
+.analysis:global(.planning-analysis) {
+  padding: 24px 24px 20px;
+  color: #19231e;
+}
+
+.heading { margin-bottom: 16px; }
+.heading > div:first-child { display: flex; justify-content: space-between; color: #6e7c75; font-size: 10px; font-weight: 550; }
+.heading h2 { margin: 8px 0 14px; font-size: 21px; font-weight: 600; letter-spacing: -.045em; line-height: 1.15; }
+.progress { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.progress > span { height: 3px; border-radius: 3px; background: #edf0ee; transition: background .3s; }
+.progress > .active { background: var(--analysis-accent, #7db7de); }
+.progress > .done { background: #2b9060; }
+
+.analysis :global(.planning-input-frame) { padding: 0 0 0 12px; }
+.analysis :global(.planning-input-list) { gap: 0; }
+.analysis :global(.planning-input-row) {
+  display: grid;
+  grid-template-columns: 20px 85px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  min-height: 36px;
+  padding: 10px 7px;
+  border-bottom: 1px solid #edf0ee;
+  color: #19231e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 1;
+  transform: none;
+  transition: background .3s;
+}
+.analysis :global(.planning-input-row:last-child) { border-bottom: 0; }
+.analysis :global(.planning-input-row.is-typing) { border-radius: 7px; background: #eff7fd; }
+.analysis :global(.planning-input-row)::before,
+.analysis :global(.planning-input-row)::after { content: none; }
+.marker { display: flex; height: 16px; align-items: center; justify-content: center; color: #a1ada6; font-size: 9px; font-weight: 550; font-variant-numeric: tabular-nums; }
+:global(.is-visited) > .marker { color: #218652; }
+:global(.is-typing) > .marker { color: var(--analysis-accent, #337eaf); }
+.label { color: #7a857e; font-size: 10px; }
+.value { min-width: 0; overflow-wrap: anywhere; }
+.placeholder { display: inline-block; height: 5px; width: 42px; border-radius: 4px; background: #edf0ee; vertical-align: middle; }
+.typing::after { content: ""; display: inline-block; width: 1px; height: 11px; margin-left: 2px; background: #367ba7; vertical-align: -1px; animation: caret .8s steps(1,end) infinite; }
+.analysis :global(.planning-analysis-divider) { margin: 11px 0 0; background: #dce9f1; }
+.analysis :global(.planning-agent-conclusion) { min-height: 77px; margin-top: 13px; padding: 15px 18px 15px 30px; border: 1px solid #d6e6f1; background: #eef7fd; border-radius: 12px; }
+.analysis:global(.analysis-conclusion) :global(.planning-agent-conclusion) { animation: none; }
+.analysis :global(.planning-conclusion-outline) { display: none; }
+.conclusionCopy > span { display: block; color: #547080; font-size: 10px; margin-bottom: 5px; }
+.analysis :global(.planning-agent-conclusion) p { min-height: 20px; color: #19231e; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: -.025em; }
+:global(.planning-paused) .typing::after { animation-play-state: paused; }
+@keyframes caret { 50% { opacity: 0; } }
+
+@media (max-width: 700px), (max-height: 740px) {
+  .analysis:global(.planning-analysis) { padding: 16px 14px; }
+  .heading { margin-bottom: 10px; }
+  .heading h2 { font-size: 19px; margin: 7px 0 12px; }
+  .analysis :global(.planning-input-row) { grid-template-columns: 15px 72px minmax(0,1fr); gap: 5px; padding: 8px 4px; font-size: 10.5px; }
+  .label { font-size: 9px; }
+  .analysis :global(.planning-agent-conclusion) { min-height: 68px; padding: 12px 14px 12px 25px; }
+  .analysis :global(.planning-agent-conclusion) p { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .analysis:global(.planning-analysis) { padding: 14px 10px; }
+  .heading h2 { font-size: 17px; }
+  .analysis :global(.planning-input-frame) { padding-left: 5px; }
+  .analysis :global(.planning-input-row) { grid-template-columns: 14px minmax(0,1fr); gap: 3px 5px; padding: 7px 2px; font-size: 10px; line-height: 1.35; }
+  .marker { grid-column: 1; grid-row: 1 / 3; }
+  .label { grid-column: 2; grid-row: 1; }
+  .value { grid-column: 2; grid-row: 2; }
+  .analysis :global(.planning-agent-conclusion) { padding: 12px 10px; }
+  .analysis :global(.planning-agent-conclusion) p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .analysis *, .analysis *::after { animation: none !important; transition: none !important; }
+}

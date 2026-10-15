@@ -1,0 +1,58 @@
+.allo:global(.escrow-lock-analysis) { color: #6b7074; background: #fff; }
+
+.allo :global(.escrow-scene-heading strong),
+.allo :global(.escrow-lock-card-copy strong),
+.allo :global(.escrow-job-commitment strong),
+.allo :global(.escrow-chain-destination > header strong),
+.allo :global(.escrow-chain-receipt strong),
+.allo :global(.escrow-reality-note b) { color: #323537; }
+
+.allo:global(.escrow-lock-analysis) :global(.escrow-scene-heading > span) {
+  color: #527187;
+  background: #dfecf6;
+}
+.allo:global(.escrow-lock-analysis) :global(.escrow-lock-card),
+.allo:global(.escrow-lock-analysis) :global(.escrow-chain-destination) {
+  border-color: #cbdfed;
+  background: #fafdff;
+}
+.allo:global(.escrow-phase-confirmed) :global(.escrow-chain-destination) {
+  background: #f3faff;
+  box-shadow: 0 13px 30px rgba(85, 112, 132, .08);
+}
+.allo :global(.escrow-lock-card-icon) { background: #dce9f2; }
+.allo :global(.escrow-lock-card-icon)::before { border-color: #527187; }
+.allo :global(.escrow-lock-card-icon span) { background: #527187; }
+
+.allo :global(.escrow-lock-card-copy small),
+.allo :global(.escrow-lock-card-copy p),
+.allo :global(.escrow-job-commitment small),
+.allo :global(.escrow-chain-receipt span),
+.allo :global(.escrow-reality-note p),
+.allo :global(.escrow-reality-note > span) { color: #6b7074; }
+.allo :global(.escrow-job-commitment),
+.allo :global(.escrow-chain-receipt) { border-color: #e2e9ee; }
+.allo :global(.escrow-job-commitment code) {
+  border-color: #e2e9ee;
+  color: #527187;
+  background: #fff;
+}
+.allo :global(.escrow-transfer-line) {
+  background: repeating-linear-gradient(90deg, #bfd3e2 0 5px, transparent 5px 9px);
+}
+.allo :global(.escrow-transfer-line)::after { border-color: #83a4bc; }
+.allo :global(.escrow-hash-particle) {
+  border-color: #336284;
+  background: #41759b;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(51, 98, 132, .2);
+}
+.allo:global(.escrow-lock-analysis) :global(.escrow-chain-blocks span) {
+  border-color: #cbd8e2;
+  background: #e5ecf1;
+}
+.allo:global(.escrow-phase-confirmed) :global(.escrow-chain-blocks span) {
+  border-color: #a6c5db;
+  background: #d4e5f2;
+}
+.allo :global(.escrow-reality-note) { background: #f6f7f8; }

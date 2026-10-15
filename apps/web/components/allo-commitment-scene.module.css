@@ -1,0 +1,61 @@
+.scene:global(.crypto-commitment-analysis) {
+  --crypto-tree-color: #afb4b8;
+  color: #323537;
+  background: #fff;
+}
+
+.scene :global(.crypto-commitment-heading) { border-color: #e7e8e9; }
+.scene :global(.crypto-commitment-heading strong),
+.scene :global(.crypto-commitment-leaves article strong),
+.scene :global(.crypto-root-copy strong),
+.scene :global(.crypto-commitment-signature strong) { color: #323537; }
+
+/* Allo cards have no leading icon, so content and status share one full-width column. */
+.scene :global(.crypto-commitment-leaves article) {
+  grid-template-columns: minmax(0, 1fr);
+  border-color: #e3e4e5;
+  background: #f8f8f8;
+}
+.scene :global(.crypto-commitment-leaves article > div) { width: 100%; }
+.scene :global(.crypto-commitment-leaves article code) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scene :global(.crypto-commitment-leaves article.is-hashed) {
+  border-color: #d1d4d7;
+  background: #fff;
+}
+.scene :global(.crypto-commitment-leaves article > span) {
+  grid-column: 1;
+  justify-self: start;
+  color: #616a71;
+  border-color: #dde0e3;
+  background: #ebeef0;
+}
+.scene :global(.crypto-commitment-leaves article code),
+.scene :global(.crypto-root-copy span),
+.scene :global(.crypto-submission-root > code),
+.scene :global(.crypto-submission-root > small),
+.scene :global(.crypto-commitment-signature span) { color: #6b7074; }
+
+.scene:global(.crypto-commitment-analysis) :global(.crypto-submission-root) {
+  border-color: #d1d4d7;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(38, 43, 46, .05);
+}
+.scene :global(.crypto-root-lock) {
+  background: #e9ebec;
+  box-shadow: 0 4px 12px rgba(38, 43, 46, .06);
+}
+.scene :global(.crypto-root-lock)::before { border-color: #565f65; }
+.scene :global(.crypto-root-lock)::after { background: #565f65; }
+.scene :global(.crypto-commitment-signature) { border-color: #e7e8e9; }
+.scene :global(.crypto-commitment-signature > b) { color: #616a71; }
+.signatureMark {
+  flex: 0 0 auto;
+  padding: 3px;
+  color: #616a71;
+  border-radius: 50%;
+  background: #ebeef0;
+}

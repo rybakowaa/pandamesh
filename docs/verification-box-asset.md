@@ -1,0 +1,7 @@
+# Verification box illustration
+
+Created with the imagegen skill using the built-in image generation tool (not CLI). Asset: `apps/web/public/verification-open-box-v2.png`, 1655 × 950 RGBA. Original `verification-open-box-v1.png` is retained. The shared Deliverable Submitted scene uses the new asset for BOOTS and Allo; the English label is rendered in HTML.
+
+## Final prompt
+
+Use case: style-transfer. Asset type: transparent-background UI illustration for an animated work-handoff scene. Input image 1 is the edit target: the existing open cardboard box. Redesign this same single empty open box into a refined, light neutral matte white/off-white storage tray with gently rounded edges, subtle light grey interior, smooth clean material and just a little soft dimensional shading. Keep the centered symmetric frontal viewpoint seen slightly from above, wide rectangular shape, open top, and large flat front panel for an HTML label. Make it elegant and restrained, suitable alongside friendly small white robots on a white product interface. No cardboard brown, no texture/grain, no gloss, no metallic reflections, no lid, no contents, no extra objects, no text, no icons or logos. Very faint close contact shadow only, no large cast shadow. Genuinely transparent RGBA background, no white background and no checkerboard. Tight landscape framing around the entire box with approximately 5 percent transparent padding; no cropping. Keep silhouette width to height about 1.75 to 1.

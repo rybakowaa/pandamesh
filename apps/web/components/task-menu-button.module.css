@@ -1,0 +1,8 @@
+.trigger { position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border: 1px solid #dce5df; border-radius: 999px; color: #284d38; background: #fff; box-shadow: 0 4px 16px #1730210a; font: inherit; font-size: 11px; font-weight: 550; cursor: pointer; transition: background .2s, transform .2s; }
+.trigger:hover { background: #f0f7f3; transform: translateY(-2px); }
+.trigger:focus-visible { outline: 2px solid #318653; outline-offset: 3px; }
+.trigger:disabled { cursor: default; }
+.trigger ~ :global(.task-animation-stage) { transition: opacity .32s ease; }
+:global(.menu-returning) .trigger ~ :global(.task-animation-stage) { opacity: 0; pointer-events: none; }
+.trigger ~ :global(.task-animation-stage) :global(.workflow-stage-list) { bottom: 76px; }
+@media (prefers-reduced-motion: reduce) { .trigger { transition: none; } .trigger:hover { transform: none; } }

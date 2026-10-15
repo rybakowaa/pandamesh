@@ -1,0 +1,25 @@
+{
+  "name": "@pandamesh/contracts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "hardhat build --build-profile production",
+    "deploy:base-sepolia": "npm run build && SETTLEMENT_MODE=testnet node scripts/deploy-base-sepolia.mjs",
+    "check:base-sepolia": "node scripts/check-base-sepolia-readiness.mjs",
+    "seed:base-sepolia-marketplace": "npm run build && SETTLEMENT_MODE=testnet node scripts/seed-base-sepolia-marketplace.mjs",
+    "test": "hardhat test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^22.20.1",
+    "dotenv": "^17.4.2",
+    "hardhat": "^3.13.0",
+    "typescript": "~6.0.3",
+    "viem": "^2.55.16"
+  }
+}

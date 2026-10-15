@@ -1,0 +1,28 @@
+.scene { min-width: 0; min-height: 0; flex: 1; display: flex; flex-direction: column; padding: 23px 24px 20px; color: #25282a; background: #fff; gap: 10px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+.heading > div > span { color: #7e94a3; font-size: 10px; }
+.heading h2 { margin: 6px 0 0; font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -.045em; }
+.heading p { display: flex; flex-direction: column; align-items: flex-end; margin: 0; white-space: nowrap; }
+.heading p strong { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }.heading p > span { margin-top: 3px; font-size: 9px; color: #7b858c; }
+.artboard { flex: 1; min-height: 0; position: relative; }
+.canvas { width: 100%; height: 100%; position: absolute; inset: 0; overflow: visible; }
+.sheet { transform-box: view-box; transform-origin: 0 0; will-change: transform, opacity; }
+.robot { overflow: visible; }
+.sway { transform-origin: 627px 1050px; animation: sway 2.8s ease-in-out infinite; }
+.writing { transform-origin: 480px 780px; animation: write .48s ease-in-out infinite; }
+.book { transform-origin: 940px 780px; animation: hold 1.8s ease-in-out infinite; }
+.ink path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketch 2.4s ease-in-out infinite; }
+.signature { display: flex; flex-direction: column; text-align: center; gap: 5px; flex-shrink: 0; }
+.signature strong { font-size: 13px; font-weight: 500; }.signature > span { font-size: 9px; color: #7b858c; }
+.footer { margin-top: 7px; border-top: 1px solid #e6ebee; padding-top: 13px; flex-shrink: 0; }
+.footer ol { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 15px; list-style: none; margin: 0; padding: 0; }
+.footer li { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #a3abb0; }.footer li > span { display: grid; place-items: center; width: 21px; height: 21px; flex-shrink: 0; border: 1px solid #e4eaee; border-radius: 50%; font-size: 8px; }.footer .current, .footer .done { color: #303539; }.footer .done > span { background: #e8f5ec; border-color: #dceee2; color: #42835a; }
+.progress { margin-top: 13px; height: 3px; border-radius: 3px; background: #edf2f5; overflow: hidden; }.progress > span { display: block; height: 100%; background: #aac4d6; }
+.paused *, .paused *::before { animation-play-state: paused !important; }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(-.9deg); } 50% { transform: translateY(-10px) rotate(.9deg); } }
+@keyframes write { 0%, 100% { transform: translate(0, 0) rotate(-1deg); } 25% { transform: translate(16px, -5px) rotate(1.8deg); } 55% { transform: translate(3px, 6px) rotate(-1.5deg); } 80% { transform: translate(12px, -3px) rotate(1deg); } }
+@keyframes hold { 0%, 100% { transform: rotate(-.4deg); } 50% { transform: rotate(.5deg); } }
+@keyframes sketch { 0%, 8% { stroke-dashoffset: 1; opacity: .5; } 72%, 88% { stroke-dashoffset: 0; opacity: .8; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (max-height: 800px) { .scene { padding: 16px 22px; gap: 8px; }.heading h2 { font-size: 18px; }.footer { padding-top: 10px; }.footer ol { gap: 7px 12px; } }
+@media (max-width: 760px) { .scene { padding: 16px 10px 13px; }.heading { gap: 7px; }.heading h2 { font-size: 14px; }.heading > div > span { font-size: 8px; }.heading p strong { font-size: 20px; }.heading p > span { font-size: 7px; }.signature strong { font-size: 11px; }.signature > span { font-size: 8px; line-height: 1.4; }.footer ol { gap: 8px 5px; }.footer li { gap: 4px; font-size: 8px; }.footer li > span { width: 17px; height: 17px; font-size: 7px; } }
+@media (prefers-reduced-motion: reduce) { .sway, .writing, .book, .ink path { animation: none; }.ink path { stroke-dashoffset: 0; } }

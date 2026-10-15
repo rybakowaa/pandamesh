@@ -1,0 +1,9 @@
+{
+  "exportedAt": "2026-10-15T10:49:27.295452+00:00",
+  "source": "apps/api/data/pandamesh-recovery-20260816-1809",
+  "sha256": "94f75433d3cc4f983ba0b60dc10f48dd254c8fc9d0a3bd783f065fc0a1c95d88",
+  "archiveContentsVerified": true,
+  "restoreVerified": false,
+  "files": 1146,
+  "note": "Preserved recovery directory byte-for-byte. Current PGlite aborts when opening a copy; no repair was attempted."
+}

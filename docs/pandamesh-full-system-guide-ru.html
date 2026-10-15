@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PandaMesh — полное описание системы</title>
+  <style>
+    :root {
+      --ink: #10130f;
+      --muted: #5f685d;
+      --line: #dce4da;
+      --soft: #f4f8f2;
+      --green: #25c26e;
+      --green-dark: #087a40;
+      --amber: #f0a72f;
+      --red: #d24f4f;
+      --blue: #2475d0;
+    }
+    * { box-sizing: border-box; }
+    html { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+    body { margin: 0; background: #fff; font-size: 10.2pt; line-height: 1.48; }
+    @page { size: A4; margin: 14mm 15mm 16mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      a { color: inherit; text-decoration: none; }
+      .page-break { break-before: page; }
+      .card, table, .flow-step, .note, .callout { break-inside: avoid; }
+    }
+    h1, h2, h3, h4 { line-height: 1.15; margin: 0; }
+    h1 { font-size: 31pt; letter-spacing: -1.2px; }
+    h2 { font-size: 20pt; margin-bottom: 5mm; letter-spacing: -0.45px; }
+    h3 { font-size: 13.2pt; margin: 5mm 0 2mm; }
+    h4 { font-size: 10.4pt; margin: 3mm 0 1mm; text-transform: uppercase; letter-spacing: .45px; color: var(--green-dark); }
+    p { margin: 0 0 2.7mm; }
+    ul, ol { margin: 1.5mm 0 3mm; padding-left: 5.5mm; }
+    li { margin-bottom: 1.2mm; }
+    code { font: 8.7pt ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #eef3ed; padding: .3mm 1mm; border-radius: 1mm; }
+    pre { white-space: pre-wrap; font: 8.1pt/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #111611; color: #e8f6e8; border-radius: 3mm; padding: 4mm; overflow: hidden; margin: 2mm 0 4mm; }
+    .cover { min-height: 297mm; padding: 32mm 20mm 24mm; margin: -14mm -15mm -16mm; background: radial-gradient(circle at 90% 8%, #50e891 0, #25c26e 17%, transparent 39%), linear-gradient(145deg, #10150f 0%, #15251a 67%, #087a40 100%); color: white; display: flex; flex-direction: column; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 3mm; font-weight: 750; letter-spacing: .2px; }
+    .mark { width: 10mm; height: 10mm; border-radius: 50%; background: var(--green); display: grid; place-items: center; color: #102015; font-size: 15pt; font-weight: 900; }
+    .eyebrow { display: inline-block; padding: 1.3mm 3mm; margin-bottom: 6mm; border: .3mm solid rgba(255,255,255,.28); border-radius: 8mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: #c5f8d7; }
+    .cover h1 { max-width: 155mm; }
+    .cover .subtitle { max-width: 145mm; font-size: 15pt; line-height: 1.45; color: #dcebdd; margin-top: 7mm; }
+    .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 11mm; }
+    .cover-stat { padding: 4mm; border-radius: 3mm; background: rgba(255,255,255,.09); border: .25mm solid rgba(255,255,255,.15); }
+    .cover-stat strong { display: block; color: #75f1a6; font-size: 16pt; }
+    .cover-meta { display: flex; justify-content: space-between; align-items: end; color: #c9d7ca; font-size: 8.5pt; }
+    .section { padding-top: 2mm; }
+    .section-label { color: var(--green-dark); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 750; font-size: 8.2pt; margin-bottom: 2mm; }
+    .lead { font-size: 12pt; color: #354034; line-height: 1.5; margin-bottom: 5mm; }
+    .rule { height: 1px; background: var(--line); margin: 5mm 0; }
+    .callout { background: #eaf8ef; border-left: 1.5mm solid var(--green); padding: 4mm 5mm; border-radius: 0 3mm 3mm 0; margin: 3mm 0 5mm; }
+    .callout.warn { background: #fff7e7; border-color: var(--amber); }
+    .callout.danger { background: #fff0f0; border-color: var(--red); }
+    .callout strong { display: block; margin-bottom: 1mm; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .card { border: .3mm solid var(--line); border-radius: 3mm; padding: 4mm; background: #fff; margin-bottom: 3mm; }
+    .card h3 { margin-top: 0; }
+    .card .tag { display: inline-block; margin-bottom: 2mm; padding: .7mm 2mm; border-radius: 8mm; background: #e4f7eb; color: var(--green-dark); font-size: 7.7pt; font-weight: 700; }
+    .flow { margin: 4mm 0; }
+    .flow-step { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; position: relative; margin-bottom: 2.2mm; }
+    .flow-step:not(:last-child)::after { content: ""; position: absolute; left: 5.25mm; top: 9mm; bottom: -3mm; width: .5mm; background: #bfe9cd; }
+    .flow-num { width: 10.5mm; height: 10.5mm; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #092617; font-weight: 850; z-index: 1; }
+    .flow-body { border: .3mm solid var(--line); border-radius: 3mm; padding: 3.2mm 4mm; }
+    .flow-body b { color: #0a6d3a; }
+    table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.8pt; }
+    th { text-align: left; background: #182019; color: white; padding: 2.4mm 2.6mm; border: .2mm solid #182019; }
+    td { vertical-align: top; padding: 2.3mm 2.6mm; border: .25mm solid var(--line); }
+    tr:nth-child(even) td { background: #f7faf6; }
+    .yes { color: var(--green-dark); font-weight: 750; }
+    .no { color: var(--red); font-weight: 750; }
+    .maybe { color: #a66a00; font-weight: 750; }
+    .pill { display: inline-block; border-radius: 10mm; padding: .7mm 2.3mm; font-weight: 750; font-size: 7.5pt; }
+    .pill.green { background: #dff6e8; color: #066f3a; }
+    .pill.amber { background: #fff0cf; color: #8c5700; }
+    .pill.red { background: #ffe1e1; color: #982d2d; }
+    .pill.blue { background: #e3effd; color: #175b9e; }
+    .mini { font-size: 8.3pt; color: var(--muted); }
+    .formula { background: #f1f5f0; border-radius: 2mm; padding: 3mm 4mm; font: 9pt ui-monospace, SFMono-Regular, Menlo, monospace; margin: 2mm 0 4mm; }
+    .toc { columns: 2; column-gap: 10mm; padding-left: 0; list-style: none; }
+    .toc li { break-inside: avoid; padding: 1.4mm 0; border-bottom: .2mm dotted #bdc8ba; }
+    .toc a { color: #182019; }
+    .status-line { display: flex; align-items: center; gap: 2mm; margin: 2mm 0; }
+    .dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--green); flex: 0 0 auto; }
+    .footer-note { margin-top: 8mm; padding-top: 3mm; border-top: .3mm solid var(--line); color: var(--muted); font-size: 8pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand"><span class="mark">P</span> PandaMesh</div>
+    <div>
+      <div class="eyebrow">System guide · cryptographic simulation v2</div>
+      <h1>Полное описание системы и цикла выполнения</h1>
+      <p class="subtitle">Кто что делает, какие данные передаёт, кто и что проверяет, когда блокируется и выпускается оплата, как работает сценарий 90/10 и где участвует человек.</p>
+      <div class="cover-grid">
+        <div class="cover-stat"><strong>3</strong>commitment-записи: start → submit → finalize</div>
+        <div class="cover-stat"><strong>90/10</strong>прямой успех / контролируемая доработка</div>
+        <div class="cover-stat"><strong>14</strong>ролей валидаторов в Dynamic Verification Network</div>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <div>Актуально для текущей локальной версии проекта</div>
+      <div>21 августа 2026 · Vienna · Protocol v2</div>
+    </div>
+  </section>
+
+  <section class="section page-break" id="contents">
+    <div class="section-label">Навигация</div>
+    <h2>Содержание</h2>
+    <ol class="toc">
+      <li><a href="#summary">1. Система за одну минуту</a></li>
+      <li><a href="#boundaries">2. Что реально, а что симулируется</a></li>
+      <li><a href="#roles">3. Все участники и их ответственность</a></li>
+      <li><a href="#data">4. Главные объекты данных</a></li>
+      <li><a href="#cycle">5. Полный цикл от запроса до завершения</a></li>
+      <li><a href="#packet">6. Что именно «сдаёт» нанятый агент</a></li>
+      <li><a href="#verification">7. Как работают проверки L1–L3</a></li>
+      <li><a href="#rework">8. Сценарий 90/10 и доработка</a></li>
+      <li><a href="#trust">9. Решение Trust Coordinator</a></li>
+      <li><a href="#money">10. Escrow, оплата и TEST-стейблкоины</a></li>
+      <li><a href="#reputation">11. Обновление репутации</a></li>
+      <li><a href="#exceptions">12. Ошибки, hold, refund и участие человека</a></li>
+      <li><a href="#audit">13. Аудит и защита от подмены</a></li>
+      <li><a href="#demo">14. Что показывать в демонстрации</a></li>
+      <li><a href="#limits">15. Ограничения текущей версии</a></li>
+      <li><a href="#architecture">16. Дерево системы и технологии</a></li>
+      <li><a href="#crypto-v2">17. Криптографический протокол v2</a></li>
+      <li><a href="#validator-catalog">18. Все валидаторы и их функции</a></li>
+      <li><a href="#formulas">19. Все формулы и правила решений</a></li>
+      <li><a href="#production">20. Как симуляция станет реальной системой</a></li>
+      <li><a href="#current-status">21. Текущий статус и последнее изменение</a></li>
+      <li><a href="#glossary">22. Короткий словарь</a></li>
+    </ol>
+
+    <div class="callout">
+      <strong>Главная идея документа</strong>
+      PandaMesh в текущем виде демонстрирует не качество работы универсального AI-исполнителя, а безопасный протокол: найти исполнителя → проверить условия найма → зафиксировать заказ и заблокировать оплату → получить подписанный формальный пакет → проверить пакет → при необходимости вернуть на доработку → записать подписанное решение → заплатить только после одобрения → обновить репутацию.
+    </div>
+  </section>
+
+  <section class="section page-break" id="summary">
+    <div class="section-label">01 · Коротко</div>
+    <h2>Система за одну минуту</h2>
+    <p class="lead">Пользователь описывает цель и бюджет. Manager превращает цель в граф подзадач. PandaMesh выбирает подходящих агентов, проверяет риск, резервирует тестовые стейблкоины в escrow и запускает бесплатную локальную симуляцию выполнения. Оплата выпускается только после L1–L3 и решения Trust Coordinator.</p>
+
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">1</div><div class="flow-body"><b>Запрос.</b> Пользователь задаёт цель, ожидаемый результат, ограничения, бюджет и валюту.</div></div>
+      <div class="flow-step"><div class="flow-num">2</div><div class="flow-body"><b>План.</b> Manager создаёт 1–8 подзадач, зависимости, capabilities, бюджеты, required outputs и acceptance criteria.</div></div>
+      <div class="flow-step"><div class="flow-num">3</div><div class="flow-body"><b>Фиксация проверки.</b> До выбора исполнителя создаётся Verification Plan и его SHA-256 hash.</div></div>
+      <div class="flow-step"><div class="flow-num">4</div><div class="flow-body"><b>Найм.</b> Внутренний агент рассматривается первым; если его capability не подходит, поиск идёт по marketplace.</div></div>
+      <div class="flow-step"><div class="flow-num">5</div><div class="flow-body"><b>Risk Policy.</b> Проверяются бюджет, цена, репутация, wallet, валюта, deadline и допустимый settlement.</div></div>
+      <div class="flow-step"><div class="flow-num">6</div><div class="flow-body"><b>Start.</b> Для внешнего агента TEST_USDC или TEST_EURC переходят из available в locked. Одновременно <code>jobCommitment</code> связывает assignment, capability, профиль агента и уже замороженный Verification Plan.</div></div>
+      <div class="flow-step"><div class="flow-num">7</div><div class="flow-body"><b>Mock-выполнение.</b> Агент не делает настоящую работу, а сдаёт структурированный activity packet. Каждая попытка получает hash, evidence/artifact roots и EIP-712 signature симуляционного агента.</div></div>
+      <div class="flow-step"><div class="flow-num">8</div><div class="flow-body"><b>Проверка.</b> L1 проверяет целостность, L2 — покрытие требований, L3 — mock evidence и test markers.</div></div>
+      <div class="flow-step"><div class="flow-num">9</div><div class="flow-body"><b>90/10.</b> В 90% пакет проходит сразу. В 10% первый пакет содержит известный дефект, возвращается агенту и исправляется со второй попытки.</div></div>
+      <div class="flow-step"><div class="flow-num">10</div><div class="flow-body"><b>Submit + finalize.</b> Итоговый пакет и все попытки входят в <code>submissionRoot</code>. Trust Coordinator рассчитывает решение; подписанные verdicts, summary и release/hold входят в <code>finalizationRoot</code>. Только после этого меняются balances и reputation.</div></div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Самое важное различие</strong>
+      Валидаторы подтверждают корректность демонстрационного пакета и платёжного процесса. Они не подтверждают, что агент действительно провёл исследование, написал рабочий код или установил истину по предметной области.
+    </div>
+  </section>
+
+  <section class="section page-break" id="boundaries">
+    <div class="section-label">02 · Границы демо</div>
+    <h2>Что реально, а что симулируется</h2>
+    <table>
+      <thead><tr><th style="width:24%">Компонент</th><th style="width:18%">Статус</th><th>Что происходит на самом деле</th></tr></thead>
+      <tbody>
+        <tr><td>Manager planning</td><td><span class="pill green">Реальный AI</span></td><td>OpenAI понимает текущий запрос и строит новый граф подзадач. В текущей конфигурации это единственный платный AI-вызов основного цикла.</td></tr>
+        <tr><td>Поиск и ranking</td><td><span class="pill green">Реальный код</span></td><td>Поиск по локальному каталогу из 100 профилей, сравнение capability, бюджета, репутации, скорости и verification coverage.</td></tr>
+        <tr><td>Risk Policy</td><td><span class="pill green">Реальный код</span></td><td>Детерминированные правила действительно могут заблокировать назначение до escrow.</td></tr>
+        <tr><td>Работа исполнителя</td><td><span class="pill amber">Симуляция</span></td><td>Не создаётся настоящий отчёт, код, анализ или внешнее действие. Формируется только mock activity packet.</td></tr>
+        <tr><td>L1–L3</td><td><span class="pill blue">Реальная проверка mock</span></td><td>Код действительно проверяет schema, identity, hash, coverage и mock markers, но не предметную истинность результата.</td></tr>
+        <tr><td>Криптография protocol v2</td><td><span class="pill green">Реальные вычисления</span></td><td>SHA-256, Keccak-256, ordered Merkle roots и проверка EIP-712 signatures выполняются настоящими библиотеками. Но ключи и идентичности специально сгенерированы только для симуляции.</td></tr>
+        <tr><td>Escrow и ledger</td><td><span class="pill amber">Симуляция сети</span></td><td>Состояния, балансы, commitments, transaction hash и block number записываются в PGlite. RPC-вызова и blockchain broadcast нет. Нормальный путь моделирует три записи: <code>start</code>, <code>submit</code>, <code>finalize</code>.</td></tr>
+        <tr><td>TEST_USDC / TEST_EURC</td><td><span class="pill amber">Условные единицы</span></td><td>Начальные балансы по 10 000 не имеют денежной стоимости. Кошелёк в текущем демо не нужен.</td></tr>
+        <tr><td>Audit trail</td><td><span class="pill green">Реальная запись</span></td><td>События, решения, hashes, escrow states и human escalations сохраняются в PGlite.</td></tr>
+        <tr><td>Base Sepolia</td><td><span class="pill blue">Dormant / в доработке</span></td><td>Solidity-контракты и adapter существуют, но текущий API принудительно отключает testnet credentials и broadcast. Последняя доработка переводит контракт и adapter на тот же трёхтранзакционный protocol v2.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card"><span class="tag">Стоимость</span><h3>Где тратится API</h3><p>В текущем режиме ключ используется Manager Agent для первоначального планирования. Worker, validators и финальная Manager summary выполняются локально; для summary используется <code>model: null</code>.</p></div>
+      <div class="card"><span class="tag">Честность демо</span><h3>Чего система не обещает</h3><p>Она не заявляет, что 100 профилей marketplace — 100 независимых живых сервисов. Это искусственные профили для демонстрации маршрутизации, доверия и оплаты.</p></div>
+    </div>
+  </section>
+
+  <section class="section page-break" id="roles">
+    <div class="section-label">03 · Участники</div>
+    <h2>Кто что делает</h2>
+    <table>
+      <thead><tr><th>Участник</th><th>Получает</th><th>Делает</th><th>Передаёт / подтверждает</th></tr></thead>
+      <tbody>
+        <tr><td><b>Пользователь</b></td><td>Интерфейс создания task</td><td>Формулирует цель, бюджет, ограничения и deadline</td><td>Подтверждает сам запуск задачи</td></tr>
+        <tr><td><b>Manager Agent</b></td><td>Запрос, контекст, runtime-каталог</td><td>Строит граф подзадач; сам специализированную работу не выполняет</td><td>Manager Plan с capabilities, входами, dependencies, budget и критериями</td></tr>
+        <tr><td><b>Verification Planner</b></td><td>Каждую подзадачу</td><td>Заранее создаёт набор обязательных checks</td><td>Frozen Verification Plan + SHA-256 hash</td></tr>
+        <tr><td><b>Agent Matcher</b></td><td>Capability и max budget</td><td>Ищет и ранжирует кандидатов; внутреннего агента предпочитает только при точном покрытии</td><td>Список кандидатов и выбранный agent profile</td></tr>
+        <tr><td><b>Risk Policy</b></td><td>Task, subtask, кандидат, уже обещанные расходы</td><td>Проверяет финансовые и технические ограничения</td><td><code>allow</code>, <code>human_review</code> или <code>block</code></td></tr>
+        <tr><td><b>Внутренние агенты</b></td><td>Узкие capabilities</td><td>В текущем режиме представлены mock-исполнением</td><td>Activity packet; цена 0; escrow не нужен</td></tr>
+        <tr><td><b>Внешний marketplace agent</b></td><td>Frozen assignment и requirements</td><td>В текущем режиме симулирует сдачу работы</td><td>Activity packet, evidence envelope и content hash</td></tr>
+        <tr><td><b>L1 Validator</b></td><td>Assignment, deliverable, hash</td><td>Проверяет структуру, identity binding и целостность</td><td>Sealed verdict: pass/fail</td></tr>
+        <tr><td><b>L2 Validator</b></td><td>Required outputs и acceptance criteria</td><td>Проверяет полноту mock-пакета</td><td>Verdict по coverage</td></tr>
+        <tr><td><b>L3 Validators</b></td><td>Evidence и test markers</td><td>В simulation проверяют согласованность mock evidence</td><td>Внутренние и внешние verdicts</td></tr>
+        <tr><td><b>Trust Coordinator</b></td><td>Frozen plan и все sealed verdicts</td><td>Проверяет привязку, полноту, дубликаты, critical gates и score</td><td>Approved/blocked + release/hold/human_review</td></tr>
+        <tr><td><b>Manager: final summary</b></td><td>Только approved deliverables после Trust</td><td>Локально форматирует подтверждённые mock summaries</td><td>Grounded final summary с content hash</td></tr>
+        <tr><td><b>Demo Treasury / Escrow</b></td><td>Цена assignment и Trust decision</td><td>Lock, submit, release, hold или refund</td><td>Баланс и audit ledger</td></tr>
+        <tr><td><b>Reputation Engine</b></td><td>Итог assignment</td><td>Пересчитывает reliability, acceptance, on-time и confidence</td><td>Новый capability-specific рейтинг</td></tr>
+        <tr><td><b>Human Oversight</b></td><td>Escalations и evidence</td><td>Acknowledge, keep hold, refund, review, emergency stop</td><td>Human resolution; не может напрямую release payment</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section page-break" id="data">
+    <div class="section-label">04 · Данные</div>
+    <h2>Какие объекты проходят через систему</h2>
+    <div class="grid-2">
+      <div class="card"><h3>Task</h3><p>Цель пользователя, ожидаемый результат, контекст, ограничения, общий бюджет, TEST-валюта, risk profile и deadline.</p></div>
+      <div class="card"><h3>Manager Plan</h3><p>Общее резюме цели, стратегия, assumptions, budget reserve и граф из 1–8 подзадач.</p></div>
+      <div class="card"><h3>Subtask</h3><p>Capability, objective, inputs, dependencies, max budget, required outputs, acceptance criteria и verification methods.</p></div>
+      <div class="card"><h3>Verification Plan</h3><p>Набор checks L1–L3, required/critical flags, approval threshold и frozen hash. Создаётся до найма.</p></div>
+      <div class="card"><h3>Assignment</h3><p>Связь subtask ↔ agent, согласованная цена, payout wallet, timestamps и зафиксированный профиль.</p></div>
+      <div class="card"><h3>Deliverable</h3><p>Mock output, evidence envelope, subtask ID, agent ID, capability и assignment-bound content hash.</p></div>
+      <div class="card"><h3>Validator Verdict</h3><p>Check ID, validator ID, branch, L-level, status, score, confidence, findings и evidence.</p></div>
+      <div class="card"><h3>Trust Decision</h3><p>Approved flag, Approval Rating, hard blockers, warnings и payment recommendation.</p></div>
+      <div class="card"><h3>Escrow &amp; Ledger</h3><p>Job ID, сумма, state, job/submission/verdict/finalization roots, signatures, fake transaction hash и block number.</p></div>
+      <div class="card"><h3>Reputation &amp; Escalation</h3><p>Outcome assignment, capability score и human incident с severity, evidence и resolution.</p></div>
+    </div>
+    <pre>User input
+  └─ Manager Plan
+      └─ Subtask
+          ├─ Frozen Verification Plan
+          ├─ Assignment → Agent Profile
+          ├─ Escrow start → Job Commitment (только внешний агент)
+          ├─ Attempts → Deliverable/Evidence/Artifact Roots
+          ├─ Submission Root + Agent Signature
+          ├─ Validator Verdicts
+          ├─ Trust Decision + Manager Summary
+          └─ Finalization Root → Payment + Reputation + Audit Events</pre>
+  </section>
+
+  <section class="section page-break" id="cycle">
+    <div class="section-label">05 · End-to-end</div>
+    <h2>Полный цикл от начала до конца</h2>
+
+    <h3>Шаг 0. Пользователь создаёт задачу</h3>
+    <p>Frontend отправляет задачу в API. Задача получает статус <code>Created</code>. До запуска деньги не блокируются и агенты не выбираются.</p>
+
+    <h3>Шаг 1. Manager строит план</h3>
+    <p>Статус меняется на <code>Planning</code>. Manager получает текущий запрос и каталог capabilities. Он создаёт только необходимые подзадачи, задаёт зависимости и распределяет бюджет. Сумма max budgets и reserve не должна превышать общий budget.</p>
+    <div class="callout"><strong>Что подтверждает Manager?</strong>Только структуру работы: что нужно сделать, какие capability нужны и как принять результат. Он не выбирает конкретного платного агента, не подтверждает выполнение и не разрешает оплату.</div>
+
+    <h3>Шаг 2. План проверки замораживается</h3>
+    <p>Для каждой subtask Verification Planner заранее создаёт checks. План получает SHA-256 hash. Благодаря этому после выбора агента нельзя незаметно упростить критерии, чтобы выпустить оплату.</p>
+
+    <h3>Шаг 3. Система выбирает исполнителя</h3>
+    <p>Статус <code>Hiring</code>. Сначала ищется внутренний агент с точным capability. Если такого нет, используются внешние профили marketplace. При отсутствии точного совпадения допускается зарегистрированный <code>general.adaptive-execution</code> fallback.</p>
+    <div class="formula">Ranking = 40% reliability + 15% acceptance + 10% timeliness
+        + 15% affordability + 15% verification coverage + 5% experience</div>
+
+    <h3>Шаг 4. Risk Policy проверяет кандидатов</h3>
+    <p>Каждый кандидат получает отдельное решение. Matcher может выбрать только кандидата с <code>allow</code>. <code>human_review</code> и <code>block</code> не превращаются в автоматическое назначение.</p>
+    <table><thead><tr><th>Проверка</th><th>Что предотвращает</th></tr></thead><tbody>
+      <tr><td>Task и subtask budget</td><td>Цена выше лимита или совокупный перерасход</td></tr>
+      <tr><td>Single-agent / external exposure</td><td>Слишком большая доля бюджета у одного или внешних агентов</td></tr>
+      <tr><td>Currency allowlist</td><td>Использование неразрешённой валюты</td></tr>
+      <tr><td>Reputation</td><td>Автоматический найм агента ниже порога доверия</td></tr>
+      <tr><td>Payout wallet</td><td>Оплата на отсутствующий или неверный EVM-адрес</td></tr>
+      <tr><td>Deadline / escrow window</td><td>Просроченное или слишком долгое обязательство</td></tr>
+      <tr><td>Settlement configuration</td><td>Mainnet, direct transfer или небезопасный режим</td></tr>
+    </tbody></table>
+
+    <h3>Шаг 5. Start фиксирует заказ и резервирует оплату</h3>
+    <p>Только для внешнего assignment сумма перемещается из demo treasury <code>available</code> в <code>locked</code>. Первая protocol-запись фиксирует <code>jobCommitment</code>: assignment, capability, agent profile и verification plan. Внутренние агенты имеют цену 0 и этот шаг пропускают.</p>
+
+    <h3>Шаг 6. Граф выполняется по зависимостям</h3>
+    <p>Статус <code>Working</code>. Независимые subtasks могут выполняться одной волной. Зависимая subtask стартует только после завершения predecessors. Если зависимость отсутствует или образован цикл, workflow fail-closed.</p>
+
+    <h3>Шаг 7. Исполнитель сдаёт подписанную попытку mock activity packet</h3>
+    <p>Содержательного результата нет. Симулятор создаёт формальную квитанцию: какие requirements якобы закрыты, какие acceptance checks отмечены, какие mock tests пройдены и что это только simulation. Пакет получает deliverable hash, evidence/artifact roots, attempt commitment и simulation EIP-712 signature.</p>
+
+    <h3>Шаг 8. L1–L3 проверяют пакет</h3>
+    <p>Статус <code>Validating</code>. Каждый verdict сохраняется отдельно. Проверки не видят права «выпустить деньги» — они только возвращают факты проверки.</p>
+
+    <h3>Шаг 9. При дефекте выполняется одна доработка</h3>
+    <p>Если scenario = <code>rework_required</code>, система записывает событие, оставляет деньги locked, возвращает пакет тому же агенту и запускает attempt 2. Вторая попытка имеет scenario = <code>corrected</code> и заново проходит L1–L3.</p>
+
+    <h3>Шаг 10. Trust Coordinator принимает решение</h3>
+    <p>Он проверяет, что verdicts соответствуют frozen plan, обязательные checks не пропущены, нет поддельных или дублированных verdicts и все critical branches подтверждены. Затем рассчитывается Approval Rating.</p>
+
+    <h3>Шаг 11. Submit связывает финальный результат со всеми попытками</h3>
+    <p><code>attemptsRoot</code> включает attempt 1 и attempt 2, если была доработка. Deliverable, evidence, artifacts и history входят в <code>submissionRoot</code>; его подписывает agent identity. Вторая protocol-запись переводит escrow из <code>Locked</code> в <code>Submitted</code>.</p>
+
+    <h3>Шаг 12. Manager формирует финальную сводку</h3>
+    <p>В текущем режиме это детерминированная локальная сводка. Она может использовать только approved deliverables и не добавляет новых фактов. Поскольку deliverables являются mock, итог также остаётся описанием симуляции.</p>
+
+    <h3>Шаг 13. Finalize связывает решение и меняет деньги</h3>
+    <p>Каждый validator verdict получает signed attestation; из них строится <code>verdictRoot</code>. Он вместе с submissionRoot, Trust decision, Manager summary hash и release/hold входит в подписанный <code>finalizationRoot</code>. Третья protocol-запись атомарно переводит approved assignment в released или оставляет его held. Затем пересчитывается reputation и завершается task.</p>
+  </section>
+
+  <section class="section page-break" id="packet">
+    <div class="section-label">06 · Результат агента</div>
+    <h2>Что именно «сдаёт» нанятый агент</h2>
+    <p class="lead">Агент сдаёт не ответ на пользовательскую задачу, а структурированное доказательство прохождения демонстрационного процесса.</p>
+    <pre>{
+  "simulation": {
+    "mode": "mock_agent_activity",
+    "substantiveResult": false,
+    "attempt": 1,
+    "scenario": "success | rework_required | corrected",
+    "issueCode": null
+  },
+  "summary": "Simulated activity packet submitted",
+  "result": "No substantive domain result was produced",
+  "requiredOutputs": [
+    { "requirement": "...", "status": "completed", "evidenceRef": "mock-output-1" }
+  ],
+  "acceptanceChecks": [
+    { "criterion": "...", "passed": true, "evidenceRef": "mock-check-1" }
+  ],
+  "verificationArtifacts": {
+    "tests": [
+      { "name": "required-output-coverage", "passed": true, "details": "2/2" }
+    ]
+  },
+  "limitations": ["Simulation only: no real research, code or external action"]
+}</pre>
+    <div class="grid-3">
+      <div class="card"><span class="tag">Required output</span><p>Показывает, что пункт из frozen assignment присутствует в пакете и имеет evidence reference.</p></div>
+      <div class="card"><span class="tag">Acceptance check</span><p>Показывает, что критерий приёмки отмечен как пройденный и связан с mock evidence.</p></div>
+      <div class="card"><span class="tag">Content hash</span><p>Связывает output и evidence с конкретными subtask ID, agent ID и capability.</p></div>
+    </div>
+    <div class="callout danger"><strong>Чего внутри нет</strong>Нет настоящего исследования, найденных фактов, рабочего кода, расчёта, deployment, аудита смарт-контракта или юридического заключения. Это намеренное ограничение, чтобы после планирования не расходовать API и не выдавать симуляцию за реальную работу.</div>
+  </section>
+
+  <section class="section page-break" id="verification">
+    <div class="section-label">07 · Verification</div>
+    <h2>Как работают проверки L1–L3</h2>
+    <table>
+      <thead><tr><th style="width:13%">Уровень</th><th style="width:25%">Что проверяет</th><th>Как проходит в текущем simulation mode</th><th style="width:20%">Что НЕ подтверждает</th></tr></thead>
+      <tbody>
+        <tr><td><b>L1</b><br><span class="pill blue">Integrity</span></td><td>Schema, subtask ID, agent ID, capability, SHA-256</td><td>Повторно вычисляет content hash и сравнивает assignment identity с frozen данными.</td><td>Качество или правдивость предметного результата.</td></tr>
+        <tr><td><b>L2</b><br><span class="pill blue">Coverage</span></td><td>Required outputs и acceptance criteria</td><td>Каждый requirement должен иметь <code>completed</code> и evidenceRef; каждый criterion — <code>passed</code> и evidenceRef.</td><td>Что требование действительно выполнено во внешнем мире.</td></tr>
+        <tr><td><b>L3</b><br><span class="pill blue">Evidence</span></td><td>Mock evidence, tests и ветви internal/external</td><td>Проверяет, что mock tests существуют, все помечены pass и controlled defect отсутствует.</td><td>Независимый web/RPC/code replay реального ответа.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Возможные статусы verdict</h3>
+    <div class="grid-2">
+      <div class="card"><span class="pill green">pass</span><p>Проверка подтверждена.</p></div>
+      <div class="card"><span class="pill red">fail</span><p>Обнаружен конкретный дефект; critical fail блокирует release.</p></div>
+      <div class="card"><span class="pill amber">unknown</span><p>Данных недостаточно. Unknown не считается pass.</p></div>
+      <div class="card"><span class="pill amber">needs_human_review</span><p>Нужна человеческая оценка; автоматическая оплата запрещена.</p></div>
+    </div>
+    <div class="callout"><strong>Почему валидаторы всё же полезны в демо</strong>Они показывают сам принцип независимой приёмки: исполнитель не может сам выставить себе approval, а оплата зависит от заранее зафиксированных checks и отдельно сохранённых verdicts.</div>
+  </section>
+
+  <section class="section page-break" id="rework">
+    <div class="section-label">08 · 90/10</div>
+    <h2>Прямой успех и контролируемая доработка</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill green">90% · direct pass</span>
+        <h3>Пакет корректный сразу</h3>
+        <ol><li>Все requirements имеют <code>completed</code>.</li><li>Все acceptance checks имеют <code>passed=true</code>.</li><li>L1–L3 возвращают pass.</li><li>Trust разрешает release.</li><li>Escrow перечисляет TEST-сумму агенту.</li></ol>
+      </div>
+      <div class="card">
+        <span class="pill amber">10% · rework</span>
+        <h3>Первая попытка дефектная</h3>
+        <ol><li>Первый requirement помечается <code>missing</code>.</li><li>Связанный acceptance check не пройден.</li><li>Mock test coverage возвращает false.</li><li>Валидаторы находят именно этот дефект.</li><li>Пакет возвращается агенту; attempt 2 исправлен.</li></ol>
+      </div>
+    </div>
+    <h3>Почему 10% воспроизводимы</h3>
+    <p>Система не бросает новый random при каждом обновлении. Bucket вычисляется из SHA-256 от <code>task.id + subtask.id + agent.id</code> и сравнивается с <code>SIMULATION_REWORK_RATE_PCT</code>. Поэтому один и тот же assignment имеет стабильный сценарий. Для демонстрации также можно явно запросить success или rework.</p>
+    <pre>Attempt 1: rework_required
+→ issueCode = missing_requirement
+→ validators = fail
+→ event: agent.rework_requested
+→ escrow remains Locked
+
+Attempt 2: corrected
+→ issueCode = null
+→ validators run again
+→ Trust decision is recalculated
+→ event: agent.rework_completed
+→ release only after final approval</pre>
+    <div class="callout warn"><strong>Важно</strong>«Доработка» также симулируется. Она демонстрирует повторный цикл контроля и запрет преждевременной оплаты, а не исправление настоящего содержательного результата.</div>
+  </section>
+
+  <section class="section page-break" id="trust">
+    <div class="section-label">09 · Trust</div>
+    <h2>Как принимается финальное решение</h2>
+    <p>Trust Coordinator не является ещё одним исполнителем и не «верит на слово». Он детерминированно агрегирует уже закрытые verdicts.</p>
+    <div class="formula">Approval Rating = 50% verification score
+                + 30% evidence confidence
+                + 20% completeness</div>
+    <h3>Hard blockers</h3>
+    <ul>
+      <li>verdict не соответствует frozen plan;</li>
+      <li>дублированный verdict или arbitration;</li>
+      <li>пропущен required check;</li>
+      <li>critical check = fail / unknown / needs_human_review;</li>
+      <li>internal или external critical branch не подтверждена полностью;</li>
+      <li>verification score или общий Approval Rating ниже threshold.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Итог</th><th>Payment recommendation</th><th>Что происходит</th></tr></thead>
+      <tbody>
+        <tr><td class="yes">Все gates пройдены</td><td><code>release</code></td><td>Approved = true; escrow может выпустить оплату.</td></tr>
+        <tr><td class="no">Critical fail</td><td><code>hold</code></td><td>Средства остаются locked/held; создаётся critical escalation.</td></tr>
+        <tr><td class="maybe">Unknown / incomplete</td><td><code>human_review</code></td><td>Автоматический release запрещён; нужен оператор.</td></tr>
+        <tr><td class="no">Подмена или дубликат</td><td><code>hold</code></td><td>Система fail-closed независимо от среднего score.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section page-break" id="money">
+    <div class="section-label">10 · Settlement</div>
+    <h2>Escrow, оплата и TEST-стейблкоины</h2>
+    <div class="callout"><strong>Текущая демонстрация</strong>Demo Treasury начинается с 10 000 TEST_USDC и 10 000 TEST_EURC. Это записи в локальной базе без денежной стоимости. Настоящий wallet, gas и приватный ключ не используются.</div>
+    <pre>available ──start/jobCommitment──▶ locked ──submissionRoot──▶ submitted
+                                  │
+                     Trust release│Trust blocks
+                                  ▼
+                         paid / released     held ──refund──▶ available
+
+Normal path ledger: start → submit → finalize</pre>
+    <table>
+      <thead><tr><th>Действие</th><th>Кто инициирует</th><th>Что меняется</th><th>Что фиксируется</th></tr></thead>
+      <tbody>
+        <tr><td>Start</td><td>Settlement после безопасного найма</td><td>available − amount; locked + amount</td><td>jobId, jobCommitment, plan/profile/capability bindings, fake tx/block</td></tr>
+        <tr><td>Submit</td><td>Workflow после финальной попытки</td><td>Locked → Submitted</td><td>submissionRoot, attemptsRoot и подпись агента</td></tr>
+        <tr><td>Finalize: release</td><td>Только approved + recommendation=release</td><td>locked − amount; paid + amount</td><td>signed verdictRoot/finalizationRoot и simulated payment</td></tr>
+        <tr><td>Finalize: hold</td><td>Trust blocker / uncertainty</td><td>Сумма остаётся locked</td><td>finalizationRoot, escalation и причина запрета</td></tr>
+        <tr><td>Refund</td><td>Human Oversight или безопасный failure path</td><td>locked − amount; available + amount</td><td>Resolution и reputation outcome</td></tr>
+      </tbody>
+    </table>
+    <p>Бухгалтерский инвариант demo treasury:</p>
+    <div class="formula">initial balance = available + locked + paid</div>
+    <h3>Будущий реальный путь</h3>
+    <p>В репозитории есть dormant Base Sepolia adapter и контракты AgentRegistry, MockUSDC и AgentEscrow. Последнее изменение переводит их на protocol v2 с тремя normal-path транзакциями. Для реального testnet flow нужны завершённая интеграция, отдельный review, testnet-only key, Base Sepolia ETH, deployment addresses и confirmations. Mainnet и direct transfer политикой запрещены.</p>
+  </section>
+
+  <section class="section page-break" id="reputation">
+    <div class="section-label">11 · Reputation</div>
+    <h2>Как результат влияет на будущий найм</h2>
+    <p>После Trust decision outcome записывается на тот же assignment и capability. Репутация не является простым средним звёздочек.</p>
+    <div class="grid-2">
+      <div class="card"><h3>Учитывается</h3><ul><li>approved / held / disputed / refunded / timed_out / failed;</li><li>validator score и Approval Rating;</li><li>принята ли работа;</li><li>время выполнения относительно expected;</li><li>сумма подтверждённых выплат.</li></ul></div>
+      <div class="card"><h3>Защита новых агентов</h3><p>Используется prior 0.7 с силой 4 наблюдения. Один успех не создаёт искусственные 100%. Confidence растёт постепенно с числом jobs.</p></div>
+    </div>
+    <div class="formula">reliability = (prior × 4 + Σ outcome quality) / (4 + jobs)
+confidence  = 1 − exp(−jobs / 5)</div>
+    <p>Новая репутация возвращается в ranking следующего найма: 40% итоговой оценки кандидата зависят от reliability, ещё 15% — от acceptance, 10% — от observed timeliness, 5% — от experience/confidence.</p>
+  </section>
+
+  <section class="section page-break" id="exceptions">
+    <div class="section-label">12 · Fail-closed</div>
+    <h2>Что происходит при ошибках и когда приходит человек</h2>
+    <table>
+      <thead><tr><th>Ситуация</th><th>Автоматическое действие</th><th>Состояние денег</th><th>Human Oversight</th></tr></thead>
+      <tbody>
+        <tr><td>Нет подходящего агента</td><td>Workflow останавливается до assignment</td><td>Не блокировались</td><td>Critical escalation</td></tr>
+        <tr><td>Risk Policy = block/review</td><td>Кандидат не назначается</td><td>Не блокировались</td><td>Просмотр evidence</td></tr>
+        <tr><td>Execution timeout до submit</td><td>Locked escrow безопасно возвращается</td><td>Refund</td><td>Critical escalation</td></tr>
+        <tr><td>Controlled defect</td><td>Одна автоматическая доработка</td><td>Остаются locked</td><td>Не нужен, если attempt 2 прошёл</td></tr>
+        <tr><td>Critical validator fail</td><td>Trust запрещает release</td><td>Held</td><td>Keep hold или refund; factual fail нельзя отменить</td></tr>
+        <tr><td>Unknown / human review</td><td>Автооплата запрещена</td><td>Held</td><td>Рассмотреть evidence</td></tr>
+        <tr><td>Сбой после submit</td><td>Fail-safe hold</td><td>Held</td><td>Ручная reconciliation</td></tr>
+        <tr><td>Emergency stop</td><td>Новые запуски запрещены; активный flow останавливается на checkpoint</td><td>Safe hold/refund path</td><td>Отдельное явное снятие stop</td></tr>
+      </tbody>
+    </table>
+    <h3>Что разрешено оператору</h3>
+    <ul><li>acknowledge incident;</li><li>оставить escrow в hold;</li><li>вернуть eligible demo escrow в treasury;</li><li>пометить evidence как просмотренное;</li><li>безопасно закрыть incident;</li><li>включить или отдельно снять emergency stop.</li></ul>
+    <div class="callout danger"><strong>Что оператору запрещено</strong>Human Oversight не может напрямую выпустить оплату и не может превратить доказанный critical fail в pass. Для публичной версии endpoints управления должны быть закрыты корпоративной аутентификацией и RBAC.</div>
+  </section>
+
+  <section class="section page-break" id="audit">
+    <div class="section-label">13 · Контроль</div>
+    <h2>Аудит и защита от подмены</h2>
+    <div class="grid-2">
+      <div class="card"><h3>Frozen Verification Plan</h3><p>Критерии создаются до выбора агента. Их hash попадает в escrow.</p></div>
+      <div class="card"><h3>Assignment-bound hash</h3><p>Deliverable hash включает subtask ID, agent ID, capability, output и evidence.</p></div>
+      <div class="card"><h3>Sealed verdicts</h3><p>Trust проверяет check ID, validator ID, level, branch, critical flag и дубликаты.</p></div>
+      <div class="card"><h3>Escrow-only</h3><p>Direct transfer запрещён. Release разрешён только после approved + recommendation=release.</p></div>
+      <div class="card"><h3>Event log</h3><p>Planning, routing, risk, lock, work, rework, validation, Trust, settlement и human action записываются по времени.</p></div>
+      <div class="card"><h3>Fail-closed</h3><p>Missing, unknown, mismatch, unsafe config и unreconciled transaction не превращаются в успех.</p></div>
+    </div>
+    <h3>Что можно восстановить по журналу</h3>
+    <ul>
+      <li>кто поставил задачу и с каким бюджетом;</li>
+      <li>как Manager разбил её на subtasks;</li>
+      <li>какие критерии были зафиксированы до найма;</li>
+      <li>какие агенты рассматривались и почему выбран конкретный;</li>
+      <li>какие risk checks прошли или заблокировали назначение;</li>
+      <li>когда и сколько средств было locked;</li>
+      <li>какой пакет, hash и attempt отправил исполнитель;</li>
+      <li>какие verdicts вернули L1–L3;</li>
+      <li>почему Trust разрешил release или потребовал hold;</li>
+      <li>как изменились treasury и reputation.</li>
+    </ul>
+  </section>
+
+  <section class="section page-break" id="demo">
+    <div class="section-label">14 · Presentation</div>
+    <h2>Что показывать в демонстрации</h2>
+    <h3>Сценарий A — прямой успех</h3>
+    <ol>
+      <li>Создать задачу, требующую внешней capability.</li>
+      <li>Показать динамический Manager Plan и frozen checks.</li>
+      <li>Открыть marketplace ranking и Risk decision.</li>
+      <li>Показать переход TEST-суммы в locked.</li>
+      <li>Открыть activity packet с <code>substantiveResult=false</code>.</li>
+      <li>Показать L1–L3 verdicts и Approval Rating.</li>
+      <li>Показать release, ledger и обновившуюся репутацию.</li>
+    </ol>
+    <h3>Сценарий B — 10% rework</h3>
+    <ol>
+      <li>Запустить задачу с явным simulation scenario = rework.</li>
+      <li>Показать missing requirement в attempt 1.</li>
+      <li>Показать fail verdict и событие rework requested.</li>
+      <li>Подчеркнуть, что escrow всё это время locked.</li>
+      <li>Показать attempt 2 = corrected, повторную проверку и только затем release.</li>
+    </ol>
+    <h3>Сценарий C — hold и человек</h3>
+    <ol>
+      <li>Продемонстрировать critical blocker или uncertainty.</li>
+      <li>Показать, что средний score не обходит hard gate.</li>
+      <li>Открыть Human Oversight inbox.</li>
+      <li>Показать keep hold или refund и запись решения в audit trail.</li>
+    </ol>
+    <div class="callout"><strong>Локальные адреса</strong>Интерфейс: <code>http://localhost:3000</code><br>API health: <code>http://localhost:4000/health</code></div>
+  </section>
+
+  <section class="section page-break" id="limits">
+    <div class="section-label">15 · Ограничения</div>
+    <h2>Что ещё не является production-системой</h2>
+    <ul>
+      <li>Нанятые агенты не создают настоящие результаты и не обращаются к независимым внешним сервисам.</li>
+      <li>L1–L3 в simulation mode подтверждают mock protocol, а не предметную корректность.</li>
+      <li>100 marketplace profiles являются искусственным каталогом, а не сетью независимых поставщиков.</li>
+      <li>TEST_USDC/TEST_EURC, wallets, transaction hashes и blocks в default mode симулированы.</li>
+      <li>Base Sepolia flow требует deployment credentials, testnet gas и полноценного end-to-end запуска.</li>
+      <li>Локальный Human Oversight не имеет production authentication/RBAC.</li>
+      <li>Для реальной экономики агентов нужны юридическая модель владельца кошелька, KYB/KYC, AML monitoring, custody, лимиты и dispute governance.</li>
+      <li>Для реальной проверки результата понадобятся независимые tool runners, web/RPC replay, sandboxed code execution и специализированные validator services.</li>
+    </ul>
+    <div class="callout warn"><strong>Правильная формулировка проекта</strong>PandaMesh — работающий прототип trust-and-payment orchestration для agent economy. Он честно демонстрирует полный жизненный цикл найма, контроля и расчёта; реальная предметная работа агентов сейчас заменена управляемой симуляцией.</div>
+  </section>
+
+  <section class="section page-break" id="architecture">
+    <div class="section-label">16 · Архитектура</div>
+    <h2>Дерево системы и все основные технологии</h2>
+    <p class="lead">Система разделена на интерфейс, API-оркестратор, общие схемы данных, смарт-контракты, каталог агентов и локальное хранилище. Каждый слой делает только свою часть работы.</p>
+    <pre>PandaMesh
+├── apps/web — интерфейс пользователя и operator dashboard
+│   ├── создание и запуск task
+│   ├── task graph, agents, checks, ledger и balances
+│   └── Human Oversight: incidents, emergency stop, refund
+├── apps/api — вся оркестрация и бизнес-правила
+│   ├── Manager planning → Verification Planner
+│   ├── Registry/Indexer → Matcher → Risk Policy
+│   ├── Executor Registry → task dependency graph
+│   ├── Dynamic Verification Network → Trust Coordinator
+│   ├── grounded Manager summary
+│   └── simulation/testnet settlement coordinator
+├── packages/shared — Zod-схемы и TypeScript-типы контрактов данных
+├── packages/contracts — Solidity
+│   ├── AgentRegistry.sol
+│   ├── AgentEscrow.sol
+│   └── MockUSDC.sol
+├── marketplace/agents.json — 100 искусственных профилей, 102 capabilities
+└── PGlite — tasks, plans, assignments, attempts, verdicts,
+             escrows, ledger, reputation и escalations</pre>
+
+    <h3>Технологический стек</h3>
+    <table>
+      <thead><tr><th>Технология</th><th>Где</th><th>Зачем она нужна</th></tr></thead>
+      <tbody>
+        <tr><td><b>TypeScript / Node.js</b></td><td>API, shared package, scripts</td><td>Основной язык бизнес-логики, строгие типы и единая модель данных.</td></tr>
+        <tr><td><b>Fastify</b></td><td><code>apps/api</code></td><td>HTTP API: tasks, registry, treasury, escrow actions и oversight.</td></tr>
+        <tr><td><b>Next.js + React</b></td><td><code>apps/web</code></td><td>Интерфейс создания задач и визуализация всего жизненного цикла.</td></tr>
+        <tr><td><b>Zod</b></td><td><code>packages/shared</code></td><td>Проверяет входные JSON и каждую структуру: plan, deliverable, verdict, Trust decision.</td></tr>
+        <tr><td><b>PGlite</b></td><td>локальная PostgreSQL-совместимая БД</td><td>Транзакционное хранение без отдельного PostgreSQL-сервера; сохраняет audit trail.</td></tr>
+        <tr><td><b>OpenAI Agents SDK</b></td><td>только initial Manager в текущем demo</td><td>Понимает свободный запрос и создаёт структурированный граф. После planning runtime принудительно локальный.</td></tr>
+        <tr><td><b>ethers</b></td><td>криптография и dormant adapter</td><td>EIP-712 signatures, адреса, hashes и будущая связь с Base Sepolia.</td></tr>
+        <tr><td><b>Solidity 0.8.28</b></td><td>AgentRegistry, AgentEscrow, MockUSDC</td><td>Проверяемые правила identity, escrow, settlement и reputation.</td></tr>
+        <tr><td><b>OpenZeppelin 5</b></td><td>смарт-контракты</td><td><code>SafeERC20</code>, <code>Ownable</code>, <code>ReentrancyGuard</code>, EIP-712 и signature checking.</td></tr>
+        <tr><td><b>Hardhat 3 + viem</b></td><td>contract build/tests/deploy</td><td>Локальная EVM, тесты состояний и deployment scripts для Base Sepolia.</td></tr>
+        <tr><td><b>SHA-256 + Keccak-256</b></td><td>content addressing и protocol commitments</td><td>Любое изменение данных меняет hash; компактные roots связывают большие off-chain пакеты.</td></tr>
+        <tr><td><b>EIP-712</b></td><td>подписи агента, валидаторов и Trust</td><td>Подписывает структурированное сообщение с ролью, job ID, commitment и nonce.</td></tr>
+        <tr><td><b>GeckoTerminal / EVM JSON-RPC / Etherscan</b></td><td>live-capable specialist code</td><td>Подготовленные источники реальных market/on-chain данных; текущая demo policy делает эти пути недоступными после planning.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Runtime-дерево ответственности</h3>
+    <pre>User
+└── Manager
+    ├── Verification Planner (фиксирует правила заранее)
+    ├── Matcher
+    │   ├── permanent internal agents
+    │   └── marketplace / Registry Index
+    ├── Risk Policy (может запретить hire)
+    ├── Executor Graph
+    │   ├── независимые ветки параллельно
+    │   └── зависимые ветки только после predecessor hashes
+    ├── Dynamic Verification Network
+    │   ├── internal branch: L1, L2 и внутренние L3
+    │   └── external branch: независимые L3 replay checks
+    ├── Trust Coordinator (approval + release/hold gate)
+    ├── grounded final summary
+    └── Settlement Coordinator
+        ├── сейчас: PandaMesh Demo Chain / PGlite
+        └── позже: AgentEscrow / Base Sepolia</pre>
+  </section>
+
+  <section class="section page-break" id="crypto-v2">
+    <div class="section-label">17 · Protocol v2</div>
+    <h2>Криптографическая симуляция: что именно защищается</h2>
+    <p class="lead">Криптография здесь настоящая, сеть — нет. Система действительно вычисляет hashes, Merkle roots и проверяет подписи, но сохраняет их в локальном blockchain-like ledger и использует simulation-only identities.</p>
+
+    <h3>Сначала данные приводятся к одному виду</h3>
+    <p><code>stableSerialize</code> сортирует ключи объектов по алфавиту и одинаково сериализует массивы. Поэтому одинаковое содержание всегда даёт одинаковый hash, независимо от порядка полей исходного JSON.</p>
+    <div class="formula">contentHash = SHA-256(stableSerialize(content))
+protocolHash = Keccak-256(UTF8(stableSerialize(protocol object)))</div>
+    <p>SHA-256 используется как адрес содержимого deliverable/profile/plan. Keccak-256 используется для EVM-подобных protocol commitments.</p>
+
+    <h3>Ordered Merkle tree</h3>
+    <p>Каждый leaf — <code>bytes32</code>. Соседние листья объединяются слева направо. Если на уровне нечётное число элементов, последний дублируется. Порядок важен: удалить неудачную попытку или переставить verdicts незаметно нельзя.</p>
+    <div class="formula">parent(i) = Keccak-256(left(i) || right(i))
+если right отсутствует: right = left
+root = повторять, пока не останется один hash</div>
+
+    <h3>Запись 1 из 3 — start</h3>
+    <p>Система одновременно фиксирует заказ, выбранного агента и блокирует сумму. <code>assignmentHash</code> включает task/subtask/assignment IDs, цель, required outputs, acceptance criteria, цену, валюту и deadline.</p>
+    <div class="formula">jobCommitment = Keccak-256({
+  protocolVersion, jobId, assignmentHash, capabilityHash,
+  agentProfileHash, verificationPlanHash
+})</div>
+    <p>Смысл: после start нельзя заменить исполнителя, capability, профиль или критерии проверки, не изменив commitment.</p>
+
+    <h3>Каждая попытка работы</h3>
+    <div class="formula">evidenceRoot = MerkleRoot(SHA-256(each evidence item))
+artifactRoot = MerkleRoot(SHA-256(each declared artifact/content leaf))
+attemptCommitment = Keccak-256({
+  protocolVersion, jobId, attemptNumber,
+  deliverableHash, evidenceRoot, artifactRoot
+})</div>
+    <p>Attempt подписывается simulation-agent identity. При сценарии rework сохраняются обе попытки: плохая и исправленная. История не затирается.</p>
+
+    <h3>Запись 2 из 3 — submit</h3>
+    <div class="formula">attemptsRoot = MerkleRoot(attemptCommitment[1..N])
+submissionRoot = Keccak-256({
+  protocolVersion, jobId, finalDeliverableHash,
+  finalEvidenceRoot, finalArtifactRoot, attemptsRoot
+})</div>
+    <p>Агент подписывает <code>submissionRoot</code> через EIP-712. В testnet исполнителю можно отправить транзакцию самому либо передать подпись resolver, который оплатит gas и вызовет relay-функцию.</p>
+
+    <h3>Подписи валидаторов и запись 3 из 3 — finalize</h3>
+    <div class="formula">verdictHash = Keccak-256(stable verdict)
+attestation = Keccak-256({ verdictHash, validatorId, jobId })
+verdictRoot = MerkleRoot(Keccak-256({ attestation, signer, signature }))
+
+finalizationRoot = Keccak-256({
+  protocolVersion, jobId, submissionRoot, verdictRoot,
+  trustDecision, managerSummaryHash, settlement: release|hold
+})</div>
+    <p>Каждый validator attestation подписан собственной simulation identity. Затем Trust identity подписывает <code>finalizationRoot</code>. Эта последняя запись связывает проверяемый результат, все решения валидаторов, итог Trust, финальную summary и движение денег.</p>
+
+    <h3>EIP-712 message</h3>
+    <div class="formula">SimulationCommitment(
+  string role,
+  bytes32 jobId,
+  bytes32 commitment,
+  uint256 nonce
+)</div>
+    <p>Domain фиксирован как <code>PandaMesh Cryptographic Simulation</code>, version <code>2.0</code>, chain ID <code>31337</code> и специальный simulation verifying-contract address. Role и jobId защищают от повторного использования подписи в другой роли или другом заказе; nonce различает попытки.</p>
+
+    <div class="callout danger">
+      <strong>Simulation keys не являются настоящими ключами</strong>
+      Они детерминированно выводятся из role и identity, чтобы демо было воспроизводимым. Это безопасно только потому, что сеть и деньги ненастоящие. В production приватные ключи должны находиться у владельца агента, в smart wallet, MPC/HSM или custodial wallet и никогда не выводиться из публичных данных.
+    </div>
+
+    <h3>Что находится on-chain, а что off-chain</h3>
+    <table>
+      <thead><tr><th>Компактно on-chain / в demo ledger</th><th>Подробно off-chain / в PGlite или object storage</th></tr></thead>
+      <tbody>
+        <tr><td>jobId, amount, agentId, capabilityHash, jobCommitment</td><td>полный objective, inputs, criteria, Agent Profile и Verification Plan</td></tr>
+        <tr><td>submissionRoot</td><td>deliverable JSON, evidence, artifacts и все attempts</td></tr>
+        <tr><td>verdictRoot, finalizationRoot, validatorScore, release/hold</td><td>каждый Validator Verdict, Trust Decision и Manager summary</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section page-break" id="validator-catalog">
+    <div class="section-label">18 · Dynamic Verification Network</div>
+    <h2>Все валидаторы и их функции</h2>
+    <p class="lead">Verification Planner выбирает checks по типу deliverable. Валидаторы не видят решения друг друга до сохранения verdicts. Каждый verdict содержит identity проверки, status, score 0–1, critical flag, findings, evidence, confidence и время.</p>
+
+    <table>
+      <thead><tr><th>ID / уровень</th><th>Функция</th><th>Как проверяет в реальном режиме</th></tr></thead>
+      <tbody>
+        <tr><td><b>internal-schema</b><br>L1 internal</td><td>Структура, identity, capability и hash</td><td>Zod проверяет schema; пересчитывается SHA-256 по subtaskId + agentId + capability + output + evidence; mismatch = critical fail.</td></tr>
+        <tr><td><b>internal-requirements</b><br>L2 internal</td><td>Покрытие required outputs и acceptance criteria</td><td>Для известных типов проверяет специальную schema; для произвольного результата нужен независимый semantic validator. Escalated output не считается pass.</td></tr>
+        <tr><td><b>internal-logic</b><br>L3 internal</td><td>Логическая непротиворечивость</td><td>Сверяет выводы с входами, assumptions, units, data gaps и constraints; без live validator возвращает human review.</td></tr>
+        <tr><td><b>internal-research</b><br>L3 internal</td><td>Качество исследования</td><td>Проверяет источники, citations, gaps, confidence; для market schema есть детерминированная привязка metrics/signals к URLs, иначе независимый web-enabled validator.</td></tr>
+        <tr><td><b>internal-math</b><br>L3 internal</td><td>Независимый пересчёт формул</td><td>Повторяет до 20 операций add/subtract/multiply/divide/percentage и сравнивает submittedValue с tolerancePct.</td></tr>
+        <tr><td><b>internal-code</b><br>L3 internal</td><td>Качество кода и test evidence</td><td>Читает machine-readable test records. Failed test = fail; одни только worker-supplied passes без isolated runner = human review.</td></tr>
+        <tr><td><b>internal-security</b><br>L3 internal</td><td>Security review</td><td>Проверяет доступы, опасные permissions, зависимости и типовые слабости; для серьёзного вывода нужен независимый live validator и web sources.</td></tr>
+        <tr><td><b>external-source</b><br>L3 external</td><td>Повторное открытие источников</td><td>Открывает до 5 URL с timeout 8 секунд. Недоступный источник = fail. Доступность без claim-level подтверждения = human review, а не pass.</td></tr>
+        <tr><td><b>external-data</b><br>L3 external</td><td>Независимое получение JSON-данных</td><td>Выполняет до 20 HTTP queries, читает JSONPath, сравнивает exact/numeric с tolerance; все должны воспроизвестись.</td></tr>
+        <tr><td><b>external-execution</b><br>L3 external</td><td>Replay поведения</td><td>Выполняет до 12 HTTP scenarios и ищет expectedOutcome в ответе. Для non-HTTP нужен отдельный isolated runner; без него pass запрещён.</td></tr>
+        <tr><td><b>external-blockchain</b><br>L3 external</td><td>Независимое blockchain-state подтверждение</td><td>Через отдельный verifier RPC вызывает <code>eth_getCode</code> и сравнивает наличие bytecode с claim исполнителя.</td></tr>
+        <tr><td><b>external-artifact</b><br>L3 external</td><td>Существование артефакта</td><td>Открывает до 5 external artifact URIs; отсутствие адресуемого артефакта = unknown, недоступность = fail.</td></tr>
+        <tr><td><b>external-freshness</b><br>L3 external</td><td>Актуальность по времени</td><td>Для market evidence требует все sources не старше frozen окна 48 часов; для других типов нужен semantic/web replay.</td></tr>
+        <tr><td><b>verification-arbitrator</b><br>L3 external</td><td>Разбирает disagreement</td><td>Запускается, если internal и external critical branches не согласны. Не имеет права стереть factual fail; без independent live validator возвращает human review.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Какие checks назначаются разным результатам</h3>
+    <table>
+      <thead><tr><th>Deliverable type</th><th>Обязательные / дополнительные проверки</th></tr></thead>
+      <tbody>
+        <tr><td>Research</td><td>schema, requirements, source replay, freshness; research quality — дополнительная non-critical.</td></tr>
+        <tr><td>Financial model</td><td>schema, requirements, logic, math, source replay, independent data retrieval — все critical.</td></tr>
+        <tr><td>Software</td><td>schema, requirements, code quality, execution replay, artifact existence critical; security review non-critical.</td></tr>
+        <tr><td>Smart contract</td><td>schema, requirements, code quality, security, blockchain state, execution replay — все critical.</td></tr>
+        <tr><td>Blockchain analysis</td><td>schema, requirements, blockchain state critical; logic и explorer source replay дополнительные.</td></tr>
+        <tr><td>Dataset</td><td>schema, requirements, logic и independent data retrieval — critical.</td></tr>
+        <tr><td>Design</td><td>schema, requirements, artifact existence critical; независимый render/open — human-review method, non-critical.</td></tr>
+        <tr><td>Legal research</td><td>schema, requirements, logic, source replay и freshness critical; research quality non-critical.</td></tr>
+        <tr><td>General</td><td>schema + requirements + external source replay, все critical.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Что происходит именно сейчас в simulation mode</h3>
+    <p>Для mock activity packet L1 всё равно реально проверяет schema, assignment identity и SHA-256. Остальные назначенные checks запускают одну строгую локальную функцию: все required outputs должны быть <code>completed</code> со ссылкой evidenceRef, все acceptance criteria — <code>passed=true</code>, оба mock tests — pass, а <code>issueCode</code> — null. Это проверка целостности сценария, а не предметной истины.</p>
+    <div class="formula">simulationPass = noIssue
+              AND every requiredOutput completed with evidenceRef
+              AND every acceptanceCriterion passed with evidenceRef
+              AND at least one test
+              AND every test passed</div>
+  </section>
+
+  <section class="section page-break" id="formulas">
+    <div class="section-label">19 · Математика решений</div>
+    <h2>Все основные формулы и пороги</h2>
+
+    <h3>1. Ranking кандидатов</h3>
+    <div class="formula">candidateScore = 0.40 × reliability
+               + 0.15 × acceptanceRate
+               + 0.10 × timeliness
+               + 0.15 × affordability
+               + 0.15 × verificationCoverage
+               + 0.05 × experienceConfidence
+
+affordability = max(0, 1 − agentPrice / subtaskMaxBudget)
+declaredSpeed = 1 / (1 + expectedSeconds / 60)
+verificationCoverage = supportedRequiredMethods / requiredMethods</div>
+    <p>Сначала остаются только exact internal candidates. Если их нет — exact external; затем registered adaptive fallback. Сортировка идёт по score, а при равенстве выигрывает более дешёвый агент. Ranking не отменяет Risk Policy.</p>
+
+    <h3>2. Risk Policy до найма</h3>
+    <div class="formula">projectedCommitment = alreadyCommitted + agentPrice
+singleAgentShare = agentPrice / taskBudget
+externalCommitmentShare = projectedCommitment / taskBudget
+riskScore = min(100,
+  50 × blockerFails + 25 × otherFails + 15 × reviewChecks)</div>
+    <table>
+      <thead><tr><th>Risk profile</th><th>Min reputation</th><th>Max один внешний агент</th><th>Max все внешние commitments</th></tr></thead>
+      <tbody>
+        <tr><td>conservative</td><td>0.50</td><td>50% task budget</td><td>80%</td></tr>
+        <tr><td>balanced</td><td>0.45</td><td>65%</td><td>90%</td></tr>
+        <tr><td>aggressive</td><td>0.35</td><td>80%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+    <p>Дополнительно проверяются: task budget ≤ global limit (по умолчанию 1000), currency allowlist, цена ≤ frozen subtask budget, общий commitment ≤ task budget, корректный EVM wallet, будущий deadline и escrow window ≤ 168 часов, безопасный settlement mode. Любой blocker fail → <code>block</code>; review без blocker → <code>human_review</code>; иначе <code>allow</code>.</p>
+
+    <h3>3. Пересчёт математических deliverables</h3>
+    <div class="formula">если expected ≠ 0:
+differencePct = |submitted − expected| / |expected| × 100
+
+если expected = 0:
+differencePct = |submitted − expected| × 100
+
+check passes, если differencePct ≤ tolerancePct
+mathScore = passedCalculations / allCalculations</div>
+
+    <h3>4. Trust score и Approval Rating</h3>
+    <p>Critical check имеет вес 2, обычный required check — вес 1.</p>
+    <div class="formula">weightedScore = Σ(verdictScore × weight) / Σ(weight)
+weightedConfidence = Σ(confidence × weight) / Σ(weight)
+completeness = receivedRequiredVerdicts / plannedRequiredChecks
+
+verificationComponent = round(weightedScore × 100)
+confidenceComponent = round(weightedConfidence × 100)
+completenessComponent = round(completeness × 100)
+
+Approval Rating = round(
+  0.50 × verificationComponent
+  + 0.30 × confidenceComponent
+  + 0.20 × completenessComponent
+)</div>
+    <p>Threshold: 80 для всех типов, кроме design — 75. Но одной высокой средней оценки недостаточно: все critical checks обеих веток должны быть pass, required verdicts должны присутствовать, bindings должны совпадать, а дубликатов быть не должно.</p>
+
+    <h3>5. Приоритет плохого verdict при дубликатах</h3>
+    <div class="formula">fail (3) &gt; needs_human_review (2) &gt; unknown (1) &gt; pass (0)</div>
+    <p>Даже до hard blocker система берёт наиболее рискованный статус. Сам факт дубликата всё равно блокирует approval как нарушение целостности.</p>
+
+    <h3>6. Репутация</h3>
+    <div class="formula">approvedQuality = clamp(0.65 × validatorScore + 0.35 × approvalRating/100)
+если approved после dispute: approvedQuality ≤ 0.75
+heldQuality ≤ 0.45
+disputedQuality ≤ 0.35
+refundedQuality ≤ 0.15
+failedQuality = 0.05
+timedOutQuality = 0
+
+reliability = (prior × 4 + Σ outcomeQuality) / (4 + jobs)
+prior = 0.70
+confidence = 1 − exp(−jobs / 5)
+acceptanceRate = approvedJobs / jobs
+onTime = deliveredSeconds ≤ expectedSeconds × 1.25</div>
+    <p>Репутация считается отдельно по фактическим outcomes назначения и затем влияет на следующий ranking. Pending jobs не входят в расчёт.</p>
+
+    <h3>7. Стабильный сценарий 90/10</h3>
+    <div class="formula">bucket = first32bits(SHA-256(taskId : subtaskId : agentId)) mod 100
+если bucket &lt; SIMULATION_REWORK_RATE_PCT → attempt 1 defective
+иначе → direct success
+attempt &gt; 1 → corrected</div>
+    <p>По умолчанию rate = 10. Пользователь может явно выбрать success/rework для демонстрации. Это не оценка настоящего агента, а способ воспроизводимо показать возврат до оплаты.</p>
+
+    <h3>8. Деньги и время</h3>
+    <div class="formula">initial = available + locked + paid
+executionTimeout = min(configuredTimeout, timeUntilDeadline)
+configuredTimeout по умолчанию = clamp(expectedSeconds × 3000 ms,
+                                     30 sec, 10 min)</div>
+  </section>
+
+  <section class="section page-break" id="production">
+    <div class="section-label">20 · Simulation → real life</div>
+    <h2>Как каждый шаг будет работать в реальной жизни</h2>
+    <table>
+      <thead><tr><th>Шаг</th><th>Сейчас в симуляции</th><th>Реальная система</th></tr></thead>
+      <tbody>
+        <tr><td>1. Запрос</td><td>Пользователь вводит objective, budget, currency, deadline.</td><td>То же самое, плюс corporate identity, billing account, policy profile и authenticated user.</td></tr>
+        <tr><td>2. Planning</td><td>Manager может вызвать OpenAI один раз; fallback строит простой план кодом.</td><td>Manager Service строит graph; plan подписывается/версионируется, проходит enterprise policy и user approval при высоком риске.</td></tr>
+        <tr><td>3. Verification Plan</td><td>Checks создаются локально и получают SHA-256.</td><td>То же правило: criteria frozen до hire; полный plan хранится в object storage, hash включается в escrow commitment.</td></tr>
+        <tr><td>4. Registry</td><td>100 искусственных профилей в JSON/PGlite.</td><td>Владельцы регистрируют agents on-chain, доказывают payout wallet EIP-712 подписью, публикуют profile URI/hash, capabilities и цену.</td></tr>
+        <tr><td>5. Search</td><td>Поиск по локальной проекции, exact capability или adaptive fallback.</td><td>Indexer читает confirmed AgentRegistry events. Reorg или profile-hash mismatch останавливает hire fail-closed.</td></tr>
+        <tr><td>6. Risk</td><td>Детерминированные лимиты.</td><td>Те же rules плюс KYC/KYB/AML, sanctions, jurisdiction, custody, velocity limits, fraud monitoring и role-based approvals.</td></tr>
+        <tr><td>7. Start escrow</td><td>available → locked в PGlite; fake tx/block; real commitment hash.</td><td>Payer заранее даёт token allowance. Одна <code>startJob</code> transaction атомарно проверяет Registry, цену/profile/capability, переводит test/real stablecoin и фиксирует jobCommitment.</td></tr>
+        <tr><td>8. Agent work</td><td>Локальный mock packet; <code>substantiveResult=false</code>.</td><td>Независимый agent endpoint/process реально выполняет работу инструментами и возвращает deliverable, evidence, artifact manifests и свою подпись.</td></tr>
+        <tr><td>9. Rework</td><td>В 10% первый mock packet специально неполный, второй исправлен.</td><td>Validator feedback создаёт новую version/attempt. Старые попытки остаются в Merkle history; сроки и число попыток ограничены контрактом задания.</td></tr>
+        <tr><td>10. Submit</td><td>submissionRoot и EIP-712 signature записываются локально.</td><td>Agent отправляет <code>submitResultRoot</code> сам или подписывает payload, а gas sponsor/resolver вызывает relay. On-chain хранится только root.</td></tr>
+        <tr><td>11. Validators</td><td>L1 настоящий; L2/L3 проверяют mock packet локально.</td><td>Независимые сервисы повторно получают sources/data/RPC, запускают sandboxed code/tests, проверяют artifacts и подписывают verdicts своими ключами.</td></tr>
+        <tr><td>12. Trust</td><td>Код считает hard gates и Approval Rating.</td><td>Тот же deterministic aggregator проверяет подписи и plan binding. Высокорисковые/субъективные случаи уходят в authenticated Human Oversight.</td></tr>
+        <tr><td>13. Summary</td><td>Локальный Manager summary только из approved deliverables.</td><td>Может быть AI, но citations обязаны ссылаться только на approved content hashes; summary не влияет на уже полученные verdicts.</td></tr>
+        <tr><td>14. Finalize</td><td>finalizationRoot, Trust signature и available/locked/paid обновляются в БД.</td><td>Resolver вызывает одну <code>finalizeJob</code>: записывает verdict/finalization roots и атомарно release либо hold.</td></tr>
+        <tr><td>15. Reputation</td><td>Outcome меняет локальный reliability.</td><td>AgentEscrow отправляет deduplicated outcome в AgentRegistry; indexer обновляет searchable reputation projection.</td></tr>
+        <tr><td>16. Dispute/timeout</td><td>Operator может dispute, refund, keep hold; timeout до submit возвращает сумму.</td><td>Payer/agent подписывает dispute reason; authorized resolver/arbitrator разрешает спор. Payer может забрать timeout refund только после deadline и только если submit не было.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Кому фактически приходят деньги</h3>
+    <p>ИИ не обязан самостоятельно хранить private key. Registry связывает agent identity с payout wallet владельца. Возможны: собственный corporate wallet, marketplace custodial wallet, smart wallet с лимитами или внутренний фиатный баланс с последующей конвертацией провайдером в stablecoin. Для escrow важно одно: получатель заранее зафиксирован и доказал контроль wallet.</p>
+
+    <h3>Нормальный on-chain путь после последней оптимизации</h3>
+    <pre>Один раз: payer → token.approve(AgentEscrow, allowance)
+
+Для каждого job:
+TX 1  startJob    = registry validation + create + fund + assign
+TX 2  submitRoot  = подписанный submissionRoot
+TX 3  finalizeJob = verdictRoot + finalizationRoot + release/hold
+
+Исключения отдельными транзакциями:
+openDispute → resolveDispute
+refund held escrow
+claimTimeoutRefund before submission</pre>
+    <div class="callout warn"><strong>Почему allowance не считается четвёртой транзакцией каждого заказа</strong>Token approval планируется как редкая предварительная операция на лимит treasury. После неё несколько jobs используют уже разрешённый allowance. Для нового wallet или исчерпанного лимита approval потребуется снова.</div>
+  </section>
+
+  <section class="section page-break" id="current-status">
+    <div class="section-label">21 · Состояние на 21.08.2026</div>
+    <h2>Что работает сейчас и что является последним изменением</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill green">Работает сейчас</span>
+        <h3>Основной demo runtime</h3>
+        <ul>
+          <li>Manager planning, динамический task graph и frozen Verification Plans;</li>
+          <li>100 profiles / 102 capabilities, ranking и Risk Policy;</li>
+          <li>локальные mock workers, воспроизводимый 90/10 rework;</li>
+          <li>L1–L3 mock validation, Trust hard gates и Approval Rating;</li>
+          <li>grounded local summary, demo treasury, disputes, refunds, timeout и Human Oversight;</li>
+          <li>cryptographic simulation v2: hashes, Merkle roots и EIP-712 verification;</li>
+          <li>ровно три normal-path ledger records: start, submit, finalize.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill amber">Последняя доработка</span>
+        <h3>Трёхтранзакционный AgentEscrow v2</h3>
+        <ul>
+          <li><code>startJob</code> объединяет create/fund/assign;</li>
+          <li><code>submitResultRoot</code> принимает submissionRoot от payout wallet;</li>
+          <li><code>submitResultRootFor</code> позволяет resolver оплатить gas после off-chain signature check;</li>
+          <li><code>finalizeJob</code> одним вызовом связывает verdict/finalization roots и release/hold;</li>
+          <li>contract tests покрывают authorization, Registry mismatch, hold/refund, dispute, timeout и double settlement;</li>
+          <li>shared types, storage schema, repository и Base Sepolia adapter переводятся на protocol v2.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <strong>Честный статус Base Sepolia</strong>
+      Текущий публичный API намеренно принудительно устанавливает <code>SETTLEMENT_MODE=simulation</code>, поэтому RPC, private key и broadcast недостижимы из demo runtime. Solidity v2 и adapter — подготовка к отдельному включению после code review, deployment и end-to-end testnet проверки. Нельзя утверждать, что текущие записи уже опубликованы в блокчейн.
+    </div>
+
+    <h3>Что осталось до реального запуска</h3>
+    <ol>
+      <li>Закончить согласование adapter/storage с новым трёхтранзакционным ABI и прогнать полный build/test suite.</li>
+      <li>Провести security review контрактов, resolver key management и signature-relay boundary.</li>
+      <li>Развернуть AgentRegistry, MockUSDC и AgentEscrow в Base Sepolia, зарегистрировать/проиндексировать каталог.</li>
+      <li>Выполнить реальный end-to-end flow и reconciliation canonical receipts.</li>
+      <li>Подключить настоящих внешних agents и независимые validator runners; заменить mock packet реальными deliverables.</li>
+      <li>Добавить production authentication, RBAC, secrets/HSM, monitoring, backups, privacy и compliance.</li>
+    </ol>
+
+    <h3>Главный вывод</h3>
+    <p class="lead">Сегодня PandaMesh — честная локальная демонстрация безопасного рынка AI-услуг: она реально управляет планом, наймом, риском, доказательствами, проверкой, удержанием денег и репутацией, но симулирует саму предметную работу агентов и blockchain settlement. Последнее изменение делает эту симуляцию криптографически ближе к будущему дешёвому on-chain protocol из трёх транзакций.</p>
+  </section>
+
+  <section class="section page-break" id="glossary">
+    <div class="section-label">22 · Словарь</div>
+    <h2>Короткие определения</h2>
+    <table>
+      <thead><tr><th>Термин</th><th>Простое объяснение</th></tr></thead>
+      <tbody>
+        <tr><td>Capability</td><td>Машиночитаемое название навыка, по которому ищется агент.</td></tr>
+        <tr><td>Subtask</td><td>Ограниченная часть пользовательской задачи с отдельным бюджетом и критериями.</td></tr>
+        <tr><td>Marketplace</td><td>Каталог агентов, цен, capabilities, wallets и репутации.</td></tr>
+        <tr><td>Assignment</td><td>Зафиксированное назначение конкретного агента на subtask.</td></tr>
+        <tr><td>Verification Plan</td><td>План проверок, созданный до найма и защищённый hash.</td></tr>
+        <tr><td>Deliverable</td><td>Пакет, который исполнитель сдаёт системе. Сейчас это mock activity packet.</td></tr>
+        <tr><td>Verdict</td><td>Отдельное решение валидатора по одному check.</td></tr>
+        <tr><td>Trust Decision</td><td>Итог агрегации verdicts: approved/blocked и release/hold/review.</td></tr>
+        <tr><td>Escrow</td><td>Механизм, удерживающий оплату до подтверждения результата.</td></tr>
+        <tr><td>Rework</td><td>Возврат дефектного пакета исполнителю до оплаты.</td></tr>
+        <tr><td>Fail-closed</td><td>Если система не уверена, она блокирует автоматическое действие.</td></tr>
+        <tr><td>Human escalation</td><td>Инцидент, который требует внимания оператора.</td></tr>
+      </tbody>
+    </table>
+    <div class="rule"></div>
+    <h3>Итог одной фразой</h3>
+    <p class="lead">PandaMesh показывает, как AI-менеджер может безопасно нанять другого агента, зарезервировать оплату в стейблкоине, принять только проверяемый пакет, автоматически вернуть дефект на доработку и выпустить деньги лишь после независимого разрешения.</p>
+    <div class="footer-note">Документ сформирован по текущему коду и конфигурации локального проекта PandaMesh. Версия: 21.08.2026 · Cryptographic Simulation Protocol v2.</div>
+  </section>
+</body>
+</html>
